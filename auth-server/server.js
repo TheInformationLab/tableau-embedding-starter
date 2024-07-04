@@ -8,10 +8,12 @@ const port = 3000;
 app.use(bodyParser.json());
 
 const tableauConfig = {
-    clientId: process.env.TABLEAU_JWT_ClientId,
-    clientSecret: process.env.TABLEAU_JWT_SecretValue,
-    kid: process.env.TABLEAU_JWT_SecretId
+    clientId: process.env.TABLEAU_CLIENT_ID,
+    clientSecret: process.env.TABLEAU_CLIENT_SECRET_VALUE,
+    kid: process.env.TABLEAU_CLIENT_SECRET_ID
 };
+
+console.log('Tableau Config:', tableauConfig);
 
 // Generate JWT token
 app.post('/get-tableau-token', (req, res) => {
