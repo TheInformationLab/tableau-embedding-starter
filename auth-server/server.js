@@ -1,32 +1,48 @@
 const express = require('express');
-const axios = require('axios');
 const bodyParser = require('body-parser');
+const jwt = require('jsonwebtoken');
+const { v1: uuidv1 } = require('uuid');
 const app = express();
 const port = 3000;
 
 app.use(bodyParser.json());
 
 const tableauConfig = {
-    clientId: process.env.TABLEAU_CLIENT_ID,
-    clientSecret: process.env.TABLEAU_CLIENT_SECRET,
-    tokenUrl: 'https://online.tableau.com/api/3.10/auth/token', // Adjust based on your Tableau Server version
-    tableauServerUrl: 'https://online.tableau.com',
-    tableauSite: 'jmacdev793245'
+    clientId: process.env.TABLEAU_JWT_ClientId,
+    clientSecret: process.env.TABLEAU_JWT_SecretValue,
+    kid: process.env.TABLEAU_JWT_SecretId
 };
 
-app.post('/get-tableau-token', async (req, res) => {
+// Generate JWT token
+app.post('/get-tableau-token', (req, res) => {
     try {
-        const response = await axios.post(tableauConfig.tokenUrl, {
-            client_id: tableauConfig.clientId,
-            client_secret: tableauConfig.clientSecret,
-            redirect_uri: 'YOUR_CONNECTED_APP_REDIRECT_URI',
-            grant_type: 'client_credentials'
+        const username = "jonathan.macdonald@theinformationlab.co.uk"; // Replace with actual username logic if needed
+        const uuid = uuidv1();
+        const timenow = new Date().getTime();
+        const expiry = timenow + (5 * 60 * 1000);
+
+        const token = jwt.sign({
+            iss: tableauConfig.clientId,
+            sub: username,
+            aud: "tableau",
+            exp: Math.floor(expiry / 1000),
+            iat: Math.floor(timenow / 1000),
+            jti: uuid,
+            scp: ["tableau:views:embed", "tableau:metrics:embed"]
+        },
+        tableauConfig.clientSecret,
+        {
+            algorithm: 'HS256',
+            header: {
+                'kid': tableauConfig.kid,
+                'iss': tableauConfig.clientId
+            }
         });
 
-        res.json({ token: response.data.access_token });
+        res.send({ token });
     } catch (error) {
-        console.error('Error fetching Tableau token:', error);
-        res.status(500).send('Error fetching Tableau token');
+        console.error('Error generating Tableau token:', error);
+        res.status(500).send('Error generating Tableau token');
     }
 });
 
