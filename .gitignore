@@ -1,0 +1,8 @@
+# Ignore .git directory
+.git/
+
+# Ignore other unnecessary files
+.github/
+*.md
+Dockerfile
+*.yml
