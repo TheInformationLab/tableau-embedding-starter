@@ -3,6 +3,3 @@
 
 # Ignore other unnecessary files
 .github/
-*.md
-Dockerfile
-*.yml
