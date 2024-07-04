@@ -26,6 +26,10 @@ jobs:
           cp -r index.html styles.css app.js temp_website/
           cp -r assets temp_website/
 
-      - name: Sync files to S3
+      - name: Sync website files to S3
         run: |
           aws s3 sync temp_website s3://${{ secrets.AWS_BUCKET }} --delete
+
+      - name: Sync auth-server files to S3
+        run: |
+          aws s3 sync ./auth-server s3://${{ secrets.AWS_BUCKET }}/auth-server --delete
