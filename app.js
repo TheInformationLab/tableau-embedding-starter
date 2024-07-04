@@ -1,5 +1,5 @@
 async function fetchTableauToken() {
-    const response = await fetch('http://localhost:3000/get-tableau-token', {
+    const response = await fetch('http://pineapple:3000/get-tableau-token', {
         method: 'POST'
     });
     if (!response.ok) {
