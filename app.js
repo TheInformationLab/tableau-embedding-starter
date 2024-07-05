@@ -13,16 +13,17 @@ async function initializeTableau() {
     try {
         const token = await fetchTableauToken();
         const vizUrl = "https://10ax.online.tableau.com/t/jmacdev793245/views/Superstore_0/Overview";
-        const containerDiv = document.getElementById('tableauViz');
-        const options = {
-            hideTabs: true,
-            onFirstInteractive: function() {
-                console.log('Tableau visualization initialized');
-            },
-            authType: 'custom', // Use string as per new embedding API
-            token: token // Pass the token directly
-        };
-        const viz = new tableau.Viz(containerDiv, vizUrl, options);
+        const tableauViz = document.getElementById('tableauViz');
+        
+        tableauViz.src = vizUrl;
+        tableauViz.token = token;
+        tableauViz.hideTabs = true;
+        tableauViz.width = 800;
+        tableauViz.height = 700;
+
+        tableauViz.addEventListener('firstinteractive', function() {
+            console.log('Tableau visualization initialized');
+        });
     } catch (error) {
         console.error('Error initializing Tableau visualization:', error);
     }
