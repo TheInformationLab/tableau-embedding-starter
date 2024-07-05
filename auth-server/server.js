@@ -2,10 +2,12 @@ const express = require('express');
 const bodyParser = require('body-parser');
 const jwt = require('jsonwebtoken');
 const { v1: uuidv1 } = require('uuid');
+const cors = require('cors');
 const app = express();
 const port = 3000;
 
 app.use(bodyParser.json());
+app.use(cors());
 
 const tableauConfig = {
     clientId: process.env.TABLEAU_CLIENT_ID,
@@ -41,7 +43,7 @@ app.post('/get-tableau-token', (req, res) => {
             }
         });
 
-        res.send({ token });
+        res.json({ token }); // Ensure this sends JSON response
     } catch (error) {
         console.error('Error generating Tableau token:', error);
         res.status(500).send('Error generating Tableau token');
