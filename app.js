@@ -12,18 +12,15 @@ async function fetchTableauToken() {
 async function initializeTableau() {
     try {
         const token = await fetchTableauToken();
-        const vizUrl = "https://10ax.online.tableau.com/t/jmacdev793245/views/Superstore_0/Overview'";
+        const vizUrl = "https://10ax.online.tableau.com/t/jmacdev793245/views/Superstore_0/Overview";
         const containerDiv = document.getElementById('tableauViz');
         const options = {
-            device: 'desktop',
             hideTabs: true,
             onFirstInteractive: function() {
                 console.log('Tableau visualization initialized');
             },
-            authType: tableau.authType.CUSTOM,
-            customAuth: {
-                token
-            }
+            authType: 'custom', // Use string as per new embedding API
+            token: token // Pass the token directly
         };
         const viz = new tableau.Viz(containerDiv, vizUrl, options);
     } catch (error) {
