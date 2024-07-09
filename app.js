@@ -5,7 +5,7 @@ import {
 
 async function fetchTableauToken() {
     console.log('Requesting new token...');
-    const response = await fetch('https://tableautoken.hectictunes.com:3000/get-tableau-token', {
+    const response = await fetch('https://tableautoken.hectictunes.com/get-tableau-token', {
         method: 'POST'
     });
     if (!response.ok) {
