@@ -25,6 +25,8 @@ app.post('/get-tableau-token', (req, res) => {
         const timenow = new Date().getTime();
         const expiry = timenow + (5 * 60 * 1000);
 
+        console.log('Generating new token...');
+
         const token = jwt.sign({
             iss: tableauConfig.clientId,
             sub: username,
@@ -42,7 +44,8 @@ app.post('/get-tableau-token', (req, res) => {
                 'iss': tableauConfig.clientId
             }
         });
-
+        
+        console.log('Token generated:', token);
         res.json({ token }); // Ensure this sends JSON response
     } catch (error) {
         console.error('Error generating Tableau token:', error);
