@@ -4,15 +4,18 @@ import {
 } from 'https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
 
 async function fetchTableauToken() {
-    const response = await fetch('https://tableautoken.hectictunes.com/get-tableau-token', {
+    console.log('Requesting new token...');
+    const response = await fetch('https://tableautoken.hectictunes.com:3000/get-tableau-token', {
         method: 'POST'
     });
     if (!response.ok) {
         throw new Error('Failed to fetch Tableau token');
     }
     const data = await response.json();
+    console.log('Token received:', data.token);
     return data.token;
 }
+
 
 async function initializeTableau() {
     try {
