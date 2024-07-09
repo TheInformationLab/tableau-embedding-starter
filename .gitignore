@@ -3,3 +3,4 @@
 
 # Ignore other unnecessary files
 .github/
+.DS_Store
