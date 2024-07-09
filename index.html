@@ -1,11 +1,35 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Embed Tableau View</title>
-    <script type="module" src="https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
     <script type="module" src="app.js" defer></script>
 </head>
 <body>
-    <div id="tableauViz" style="width:1200px; height:800px;"></div>
+    <header>
+        <h1>Tableau Visualization Dashboard</h1>
+        <nav>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="intro">
+            <h2>Welcome to Our Data Insights</h2>
+            <p>Explore the latest insights from our data.</p>
+        </section>
+        <section id="visualization">
+            <h2>Interactive Visualization</h2>
+            <div id="tableauViz" class="viz-container"></div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2024 Data Insights. All rights reserved.</p>
+    </footer>
 </body>
 </html>
