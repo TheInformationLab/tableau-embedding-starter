@@ -3,48 +3,109 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Tableau Embedding Demo</title>
+    <title>Tableau Embedding Showcase</title>
     <link
       rel="icon"
       type="image/svg+xml"
       href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js" defer></script>
   </head>
   <body>
-    <header>
-      <picture class="banner">
-        <source srcset="assets/banner.webp" type="image/webp" />
-        <img src="assets/banner.webp" alt="Banner" class="banner" />
-      </picture>
-      <div class="header-title">
-        <h1>Tableau Embedding Demo</h1>
-      </div>
-      <nav>
-        <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#contact">Contact</a></li>
-        </ul>
-      </nav>
-    </header>
-    <main>
-      <section id="intro">
-        <h2>Embedded Tableau Dashboard Example</h2>
-        <p>
-          This page embeds a Tableau dashboard using Connected Apps and version
-          3 of Tableau's Embedding API. The dashboard is embedded from a Tableau
-          Cloud site.
-        </p>
-      </section>
-      <section id="visualization">
-        <h2>Interactive Visualization</h2>
-        <div id="tableauViz" class="viz-container"></div>
-      </section>
-    </main>
-    <footer>
-      <p>&copy; 2024 The Information Lab. All rights reserved.</p>
-    </footer>
+    <div class="page-container">
+      <header class="header">
+        <div class="header-content">
+          <div class="brand">
+            <div class="logo">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect width="32" height="32" rx="8" fill="url(#gradient)"/>
+                <path d="M8 12h6v8H8V12zm8-4h6v16h-6V8zm8 6h6v6h-6v-6z" fill="white"/>
+                <defs>
+                  <linearGradient id="gradient" x1="0" y1="0" x2="32" y2="32">
+                    <stop stop-color="#1f77b4"/>
+                    <stop offset="1" stop-color="#ff7f0e"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1>Tableau Embedding Showcase</h1>
+              <p>Connected Apps Integration Demo</p>
+            </div>
+          </div>
+          <div class="header-badge">
+            <span class="badge">Live Demo</span>
+          </div>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="hero">
+          <div class="hero-content">
+            <h2 class="hero-title">Modern Tableau Dashboard Embedding</h2>
+            <p class="hero-description">
+              Experience seamless dashboard integration using Tableau's Embedding API v3 
+              with Connected Apps authentication. This demonstration showcases secure, 
+              production-ready embedding techniques.
+            </p>
+            <div class="feature-list">
+              <div class="feature">
+                <div class="feature-icon">🔐</div>
+                <span>Connected Apps Authentication</span>
+              </div>
+              <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <span>Embedding API v3</span>
+              </div>
+              <div class="feature">
+                <div class="feature-icon">📱</div>
+                <span>Responsive Design</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="visualization-section">
+          <div class="section-header">
+            <h3>Interactive Dashboard</h3>
+            <p>Fully interactive Tableau visualization with real-time data</p>
+          </div>
+          <div class="viz-wrapper">
+            <div id="tableauViz" class="viz-container"></div>
+          </div>
+        </section>
+
+        <section class="info-section">
+          <div class="info-grid">
+            <div class="info-card">
+              <h4>🛠️ Technical Implementation</h4>
+              <p>Built with modern web standards, featuring JWT authentication, Docker containerization, and optimized for performance.</p>
+            </div>
+            <div class="info-card">
+              <h4>🚀 Production Ready</h4>
+              <p>Includes comprehensive documentation, verification scripts, and deployment workflows for immediate use.</p>
+            </div>
+            <div class="info-card">
+              <h4>📖 Open Source</h4>
+              <p>Complete source code available with step-by-step setup instructions and troubleshooting guide.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-content">
+          <p>&copy; 2024 Tableau Embedding Starter. Built for developers and data teams.</p>
+          <div class="footer-links">
+            <a href="https://github.com/til-jmac/tableau-embedding-starter" target="_blank">GitHub</a>
+            <a href="https://help.tableau.com/current/api/embedding_api/en-us/" target="_blank">Tableau API Docs</a>
+          </div>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
