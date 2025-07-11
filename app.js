@@ -1,11 +1,8 @@
-import {
-    TableauViz,
-    TableauEventType,
-} from 'https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+import { EMBED_API_URL, TOKEN_URL, VIZ_SRC } from './config.js';
 
 async function fetchTableauToken() {
     console.log('Requesting new token...');
-    const response = await fetch('https://tableautoken.hectictunes.com/get-tableau-token', {
+    const response = await fetch(TOKEN_URL, {
         method: 'POST'
     });
     if (!response.ok) {
@@ -20,8 +17,9 @@ async function fetchTableauToken() {
 async function initializeTableau() {
     try {
         const token = await fetchTableauToken();
+        const { TableauViz, TableauEventType } = await import(EMBED_API_URL);
         const viz = new TableauViz();
-        viz.src = "https://10ax.online.tableau.com/t/jmacdev793245/views/Superstore_0/Overview";
+        viz.src = VIZ_SRC;
         viz.token = token;
         viz.toolbar = 'hidden';
 
@@ -32,6 +30,15 @@ async function initializeTableau() {
         document.getElementById('tableauViz').appendChild(viz);
     } catch (error) {
         console.error('Error initializing Tableau visualization:', error);
+        const container = document.getElementById('tableauViz');
+        const errEl = document.createElement('div');
+        errEl.className = 'error-banner';
+        errEl.textContent = 'Failed to load dashboard. Click to retry.';
+        errEl.onclick = () => {
+            errEl.remove();
+            initializeTableau();
+        };
+        container.appendChild(errEl);
     }
 }
 

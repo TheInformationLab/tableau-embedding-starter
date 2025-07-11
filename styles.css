@@ -7,6 +7,17 @@ body {
     background-color: #f4f4f4;
 }
 
+/* Error banner shown when Tableau fails to load */
+.error-banner {
+    background-color: #fee;
+    color: #900;
+    padding: 1rem;
+    margin: 1rem 0;
+    text-align: center;
+    border: 1px solid #900;
+    cursor: pointer;
+}
+
 header {
     text-align: center;
     padding-bottom: 1rem;

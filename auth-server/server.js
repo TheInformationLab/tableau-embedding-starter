@@ -3,6 +3,8 @@ const bodyParser = require('body-parser');
 const jwt = require('jsonwebtoken');
 const { v1: uuidv1 } = require('uuid');
 const cors = require('cors');
+// Load environment variables from .env file if present
+require('dotenv').config();
 const app = express();
 const port = 3000;
 
@@ -20,7 +22,8 @@ console.log('Tableau Config:', tableauConfig);
 // Generate JWT token
 app.post('/get-tableau-token', (req, res) => {
     try {
-        const username = "jonathan.macdonald@theinformationlab.co.uk"; // Replace with actual username logic if needed
+        const username = process.env.TABLEAU_USERNAME ||
+            "jonathan.macdonald@theinformationlab.co.uk";
         const uuid = uuidv1();
         const timenow = new Date().getTime();
         const expiry = timenow + (5 * 60 * 1000);
@@ -49,7 +52,10 @@ app.post('/get-tableau-token', (req, res) => {
         res.json({ token }); // Ensure this sends JSON response
     } catch (error) {
         console.error('Error generating Tableau token:', error);
-        res.status(500).send('Error generating Tableau token');
+        res.status(500).json({
+            error: 'Error generating Tableau token',
+            details: error.message,
+        });
     }
 });
 
