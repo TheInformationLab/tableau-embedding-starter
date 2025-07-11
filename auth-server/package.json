@@ -1,7 +1,7 @@
 {
-  "name": "auth-server",
+  "name": "tableau-auth-server",
   "version": "1.0.0",
-  "description": "Server for Tableau authentication",
+  "description": "JWT authentication server for Tableau Connected Apps",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"

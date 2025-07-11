@@ -1,6 +1,6 @@
-# Tableau Embedding Demo
+# Tableau Embedding Starter
 
-A production-ready demo project showing how to embed Tableau dashboards using Tableau's Embedding API v3 and Connected Apps authentication. Perfect for quick demos and as a reference implementation.
+A production-ready starter template for embedding Tableau dashboards using Tableau's Embedding API v3 and Connected Apps authentication. Perfect for quick demos, POCs, and as a reference implementation for your team.
 
 ## 🚀 Quick Start
 

@@ -29,14 +29,14 @@ Before starting, ensure you have:
 
 ### On Windows (Command Prompt or PowerShell):
 ```cmd
-git clone https://github.com/your-username/jmac-tableau-showcase.git
-cd jmac-tableau-showcase
+git clone https://github.com/til-jmac/tableau-embedding-starter.git
+cd tableau-embedding-starter
 ```
 
 ### On Mac (Terminal):
 ```bash
-git clone https://github.com/your-username/jmac-tableau-showcase.git
-cd jmac-tableau-showcase
+git clone https://github.com/til-jmac/tableau-embedding-starter.git
+cd tableau-embedding-starter
 ```
 
 ### 1.1 Verify Your Setup (Optional)
