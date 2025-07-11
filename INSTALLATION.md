@@ -20,6 +20,7 @@ This guide provides step-by-step instructions for deploying the Tableau Embeddin
 Before starting, ensure you have:
 - A Tableau Cloud site with admin access
 - A published dashboard/view you want to embed
+- Docker Desktop installed (handles Node.js automatically)
 - Basic familiarity with command line/terminal
 - Git installed on your machine
 
@@ -130,10 +131,15 @@ After creating the Connected App, you'll see:
    export const EMBED_API_URL = 
      'https://your-site.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
    export const TOKEN_URL = 
-     'http://localhost:3000/get-tableau-token';
+     'http://localhost:3000/get-tableau-token';  // ← Keep as localhost - points to auth-server
    export const VIZ_SRC = 
      'https://your-site.online.tableau.com/t/your-site-name/views/YourWorkbook/YourView';
    ```
+
+   **Important Notes:**
+   - **TOKEN_URL**: Keep as `localhost:3000` - this points to your local auth-server container
+   - **EMBED_API_URL**: Replace `your-site` with your actual Tableau Cloud site name  
+   - **VIZ_SRC**: Replace with your actual dashboard URL
 
    **How to find your VIZ_SRC:**
    - Open your dashboard in Tableau Cloud
@@ -305,10 +311,16 @@ docker-compose up --build
 2. Create additional container divs in `frontend/index.html`
 3. Modify the initialization function
 
-### Deploy to Production:
-1. Update domain allowlist in Connected App
-2. Change `TOKEN_URL` in `frontend/config.js` to your production auth server
-3. Use proper HTTPS certificates
+### Deploy to Production (Optional):
+The included GitHub Actions workflow can deploy to AWS S3, but requires additional setup:
+
+1. **Set up AWS infrastructure** (S3 static hosting, Lambda for auth-server, etc.)
+2. **Configure GitHub secrets** (AWS credentials and bucket name)
+3. **Update Connected App domain allowlist** with your production URL
+4. **Change `TOKEN_URL`** in `frontend/config.js` to your production auth server URL
+5. **Use HTTPS certificates** for production domains
+
+**For local demos only, you can skip production deployment entirely.**
 
 ---
 

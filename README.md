@@ -27,13 +27,13 @@ This repository contains:
 - **frontend/**: A static site (`index.html`, `styles.css`, `app.js`, `config.js`, `assets/`) that embeds a Tableau dashboard from Tableau Cloud.
 - **auth-server/**: An Express-based Node.js server that generates JWT tokens required by Tableau Connected Apps.
 - **docker/**: A Docker Compose configuration to run the static site and auth-server locally.
-- **.github/workflows/**: A GitHub Actions workflow to sync the site and auth-server to an AWS S3 bucket on pushes to `main`.
+- **.github/workflows/**: Optional GitHub Actions workflow for AWS S3 deployment (only needed for production hosting).
 
 ## Prerequisites
 
-- Node.js (v14+)
-- Docker & Docker Compose (for local development)
-- AWS credentials with S3 access (for CI/CD deployment)
+- Docker & Docker Compose (handles Node.js automatically)
+- Tableau Cloud site with admin access
+- AWS credentials with S3 access (optional, for production deployment)
 
 ## Project Structure
 
@@ -71,13 +71,15 @@ TABLEAU_CLIENT_SECRET_ID=your_connected_app_key_id
 TABLEAU_USERNAME=your_tableau_user_email
 ```
 
-Customize `frontend/config.js` with your own values for the embed API URL, token endpoint, and viz source:
+Customize `frontend/config.js` with your Tableau site details:
 ```js
 // frontend/config.js
-export const EMBED_API_URL = 'https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
-export const TOKEN_URL = 'https://your-token-server/get-tableau-token';
-export const VIZ_SRC = 'https://10ax.online.tableau.com/t/yoursite/views/YourWorkbook/YourView';
+export const EMBED_API_URL = 'https://your-site.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+export const TOKEN_URL = 'http://localhost:3000/get-tableau-token';  // Points to local auth-server
+export const VIZ_SRC = 'https://your-site.online.tableau.com/t/yoursite/views/YourWorkbook/YourView';
 ```
+
+**Note:** The `TOKEN_URL` should remain as `localhost:3000` for local development - this points to the auth-server container that generates JWT tokens.
 
 ## Local Development
 
@@ -112,16 +114,30 @@ Common issues and solutions:
 
 **For detailed troubleshooting:** See the [Installation Guide](INSTALLATION.md#troubleshooting)
 
-## Deployment
+## Deployment (Optional)
 
-On pushes to `main`, GitHub Actions syncs the static site and auth-server directory to an S3 bucket configured in repository secrets (`AWS_BUCKET`).
+### GitHub Actions → AWS S3
 
-Make sure the following secrets are set in your repository settings:
+This repository includes an **optional** GitHub Actions workflow for production deployment to AWS S3. This is useful if you want to host your Tableau embedding demo on AWS for external access.
 
+**When you might want this:**
+- Sharing demos with clients or stakeholders  
+- Testing from different networks
+- Production deployment to AWS infrastructure
+
+**For local development only, you can ignore this section.**
+
+To enable AWS deployment, set these repository secrets in GitHub:
 - `AWS_ACCESS_KEY_ID`
-- `AWS_SECRET_ACCESS_KEY`
+- `AWS_SECRET_ACCESS_KEY` 
 - `AWS_REGION`
 - `AWS_BUCKET`
+
+On pushes to `main`, the workflow will sync:
+- `frontend/` → S3 bucket root (static website)
+- `auth-server/` → S3 bucket `/auth-server` directory
+
+**Note:** You'll need additional AWS setup (S3 static hosting, Lambda for auth-server, etc.) for a complete production deployment.
 
 ---
 
