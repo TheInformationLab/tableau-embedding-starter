@@ -91,8 +91,10 @@ fi
 echo ""
 echo "⚙️  Checking frontend configuration..."
 
-if grep -q "your-site" "frontend/config.js"; then
-    echo "⚠️  Warning: frontend/config.js contains placeholder URLs. Please update with your actual Tableau site URLs."
+if grep -q "YOUR_TABLEAU_SITE\|YOUR_SITE_NAME\|YOUR_WORKBOOK\|YOUR_VIEW" "frontend/config.js"; then
+    echo "⚠️  Warning: frontend/config.js contains placeholder values. Please replace:"
+    echo "   - YOUR_TABLEAU_SITE with your Tableau Cloud site name"
+    echo "   - YOUR_SITE_NAME, YOUR_WORKBOOK, YOUR_VIEW with your dashboard details"
 else
     echo "✅ frontend/config.js appears to be configured"
 fi

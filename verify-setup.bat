@@ -85,9 +85,11 @@ REM Check config.js
 echo.
 echo ⚙️  Checking frontend configuration...
 
-findstr /C:"your-site" "frontend\config.js" >nul
+findstr /C:"YOUR_TABLEAU_SITE" "frontend\config.js" >nul
 if %errorlevel%==0 (
-    echo ⚠️  Warning: frontend\config.js contains placeholder URLs. Please update with your actual Tableau site URLs.
+    echo ⚠️  Warning: frontend\config.js contains placeholder values. Please replace:
+    echo     - YOUR_TABLEAU_SITE with your Tableau Cloud site name
+    echo     - YOUR_SITE_NAME, YOUR_WORKBOOK, YOUR_VIEW with your dashboard details
 ) else (
     echo ✅ frontend\config.js appears to be configured
 )

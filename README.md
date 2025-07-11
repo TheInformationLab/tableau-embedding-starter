@@ -71,15 +71,30 @@ TABLEAU_CLIENT_SECRET_ID=your_connected_app_key_id
 TABLEAU_USERNAME=your_tableau_user_email
 ```
 
-Customize `frontend/config.js` with your Tableau site details:
+Configure `frontend/config.js` by replacing the placeholder values:
+
 ```js
 // frontend/config.js
-export const EMBED_API_URL = 'https://your-site.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
-export const TOKEN_URL = 'http://localhost:3000/get-tableau-token';  // Points to local auth-server
-export const VIZ_SRC = 'https://your-site.online.tableau.com/t/yoursite/views/YourWorkbook/YourView';
+
+// Replace YOUR_TABLEAU_SITE with your actual Tableau Cloud site name
+export const EMBED_API_URL = 
+  'https://YOUR_TABLEAU_SITE.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+
+// Keep as localhost:3000 for local development  
+export const TOKEN_URL = 
+  'http://localhost:3000/get-tableau-token';
+
+// Replace with your actual dashboard URL
+export const VIZ_SRC = 
+  'https://YOUR_TABLEAU_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW';
 ```
 
-**Note:** The `TOKEN_URL` should remain as `localhost:3000` for local development - this points to the auth-server container that generates JWT tokens.
+**Configuration Guide:**
+1. **EMBED_API_URL**: Replace `YOUR_TABLEAU_SITE` with your Tableau Cloud site name
+2. **TOKEN_URL**: Keep as `localhost:3000` for local development (points to auth-server)
+3. **VIZ_SRC**: Replace `YOUR_TABLEAU_SITE`, `YOUR_SITE_NAME`, `YOUR_WORKBOOK`, and `YOUR_VIEW` with your actual values
+
+**Finding your VIZ_SRC:** Open your dashboard in Tableau Cloud and copy the URL from your browser.
 
 ## Local Development
 
@@ -105,7 +120,8 @@ Common issues and solutions:
 ### Dashboard Won't Load
 - ✅ Check Connected App credentials in `.env`
 - ✅ Verify domain allowlist includes `http://localhost:8088`
-- ✅ Confirm dashboard URL in `config.js` is correct
+- ✅ Replace all placeholder values in `frontend/config.js` (run `./verify-setup.sh` to check)
+- ✅ Confirm dashboard URL is correct and accessible
 
 ### Server Errors
 - ✅ Ensure Docker is running: `docker ps`

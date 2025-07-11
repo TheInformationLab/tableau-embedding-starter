@@ -1,10 +1,20 @@
 /**
  * Front-end configuration for Tableau embedding.
- * Customize these values for your environment.
+ * 
+ * IMPORTANT: Replace these placeholder values with your actual Tableau site details
+ * before running the application.
  */
-export const EMBED_API_URL =
-  'https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
-export const TOKEN_URL =
-  'https://tableautoken.hectictunes.com/get-tableau-token';
-export const VIZ_SRC =
-  'https://10ax.online.tableau.com/t/jmacdev793245/views/Superstore_0/Overview';
+
+// Replace 'YOUR_TABLEAU_SITE' with your actual Tableau Cloud site name
+export const EMBED_API_URL = 
+  'https://YOUR_TABLEAU_SITE.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+
+// For local development, keep as localhost:3000 (points to auth-server container)
+// For production, change to your actual token server URL
+export const TOKEN_URL = 
+  'http://localhost:3000/get-tableau-token';
+
+// Replace with your actual dashboard URL from Tableau Cloud
+// Format: https://YOUR_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW
+export const VIZ_SRC = 
+  'https://YOUR_TABLEAU_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW';

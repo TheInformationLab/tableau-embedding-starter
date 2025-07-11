@@ -126,25 +126,40 @@ After creating the Connected App, you'll see:
    cd ..
    ```
 
-2. **Edit `frontend/config.js`** to point to your Tableau site and dashboard:
+2. **Edit `frontend/config.js`** to replace the placeholder values with your Tableau site details:
+
    ```javascript
+   // Replace YOUR_TABLEAU_SITE with your actual Tableau Cloud site name
    export const EMBED_API_URL = 
-     'https://your-site.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+     'https://YOUR_TABLEAU_SITE.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+
+   // Keep as localhost:3000 for local development (points to auth-server)
    export const TOKEN_URL = 
-     'http://localhost:3000/get-tableau-token';  // ← Keep as localhost - points to auth-server
+     'http://localhost:3000/get-tableau-token';
+
+   // Replace with your actual dashboard URL  
    export const VIZ_SRC = 
-     'https://your-site.online.tableau.com/t/your-site-name/views/YourWorkbook/YourView';
+     'https://YOUR_TABLEAU_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW';
    ```
 
-   **Important Notes:**
-   - **TOKEN_URL**: Keep as `localhost:3000` - this points to your local auth-server container
-   - **EMBED_API_URL**: Replace `your-site` with your actual Tableau Cloud site name  
-   - **VIZ_SRC**: Replace with your actual dashboard URL
-
-   **How to find your VIZ_SRC:**
+   **Step-by-step configuration:**
+   
+   **a. Find your Tableau site name:**
+   - Look at your Tableau Cloud URL when logged in
+   - If your URL is `https://10ax.online.tableau.com/...`, then `10ax` is your site name
+   
+   **b. Configure EMBED_API_URL:**
+   - Replace `YOUR_TABLEAU_SITE` with your site name
+   - Example: `https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js`
+   
+   **c. Configure VIZ_SRC:**
    - Open your dashboard in Tableau Cloud
-   - Copy the URL from your browser
+   - Copy the URL from your browser (e.g., `https://10ax.online.tableau.com/t/mysite/views/Sales/Dashboard1`)
    - Remove any `?` parameters from the end
+   - Use this as your VIZ_SRC value
+   
+   **d. TOKEN_URL:**
+   - Keep as `http://localhost:3000/get-tableau-token` for local development
 
 ---
 
@@ -262,11 +277,16 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 3. Restart Docker: `docker-compose down && docker-compose up`
 
 #### 🔴 "Visualization not found" Error
-**Cause:** Incorrect dashboard URL
+**Cause:** Incorrect dashboard URL or placeholder values still present
 **Solutions:**
-1. Double-check your `VIZ_SRC` in `config.js`
+1. Check that you've replaced all placeholder values in `frontend/config.js`:
+   - `YOUR_TABLEAU_SITE` → your actual site name
+   - `YOUR_SITE_NAME` → your site name in the URL path
+   - `YOUR_WORKBOOK` → your workbook name
+   - `YOUR_VIEW` → your dashboard/view name
 2. Ensure the dashboard is published and accessible
 3. Verify the URL by accessing it directly in browser
+4. Run `./verify-setup.sh` to check for remaining placeholders
 
 ### Getting Detailed Logs:
 
