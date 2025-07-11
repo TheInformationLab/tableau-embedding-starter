@@ -1,17 +1,16 @@
 # Environment files (contain sensitive credentials)
 auth-server/.env
+docker/.env
 
 # Configuration files (contain site-specific URLs)
 frontend/config.js
+
+# Node.js dependencies
+auth-server/node_modules/
+node_modules/
 
 # System files
 .DS_Store
 
 # IDE files
 .vscode/settings.json
-auth-server/.env
-auth-server/.env
-auth-server/.env
-/auth-server/node_modules
-docker/.env
-auth-server/.env
