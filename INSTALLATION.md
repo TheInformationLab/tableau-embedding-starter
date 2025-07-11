@@ -125,7 +125,7 @@ After creating the Connected App, you'll see:
    cd ..
    ```
 
-2. **Edit `config.js`** to point to your Tableau site and dashboard:
+2. **Edit `frontend/config.js`** to point to your Tableau site and dashboard:
    ```javascript
    export const EMBED_API_URL = 
      'https://your-site.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
@@ -293,21 +293,21 @@ docker-compose up --build
 ## Customization
 
 ### Change the Dashboard:
-1. Update `VIZ_SRC` in `config.js` with your new dashboard URL
+1. Update `VIZ_SRC` in `frontend/config.js` with your new dashboard URL
 2. Restart: `docker-compose restart`
 
 ### Modify Styling:
-1. Edit `styles.css` for appearance changes
+1. Edit `frontend/styles.css` for appearance changes
 2. Changes reflect immediately (no restart needed)
 
 ### Add More Dashboards:
-1. Copy the embedding code pattern from `app.js`
-2. Create additional container divs in `index.html`
+1. Copy the embedding code pattern from `frontend/app.js`
+2. Create additional container divs in `frontend/index.html`
 3. Modify the initialization function
 
 ### Deploy to Production:
 1. Update domain allowlist in Connected App
-2. Change `TOKEN_URL` in `config.js` to your production auth server
+2. Change `TOKEN_URL` in `frontend/config.js` to your production auth server
 3. Use proper HTTPS certificates
 
 ---

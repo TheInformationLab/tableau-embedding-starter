@@ -7,7 +7,7 @@ echo "🔍 Verifying Tableau Embedding Demo Setup..."
 echo "=============================================="
 
 # Check if we're in the right directory
-if [ ! -f "README.md" ] || [ ! -f "index.html" ]; then
+if [ ! -f "README.md" ] || [ ! -f "frontend/index.html" ]; then
     echo "❌ Error: Please run this script from the project root directory"
     exit 1
 fi
@@ -19,10 +19,10 @@ echo ""
 echo "📁 Checking required files..."
 
 required_files=(
-    "index.html"
-    "styles.css" 
-    "app.js"
-    "config.js"
+    "frontend/index.html"
+    "frontend/styles.css" 
+    "frontend/app.js"
+    "frontend/config.js"
     "auth-server/package.json"
     "auth-server/server.js"
     "auth-server/.env.example"
@@ -91,10 +91,10 @@ fi
 echo ""
 echo "⚙️  Checking frontend configuration..."
 
-if grep -q "your-site" "config.js"; then
-    echo "⚠️  Warning: config.js contains placeholder URLs. Please update with your actual Tableau site URLs."
+if grep -q "your-site" "frontend/config.js"; then
+    echo "⚠️  Warning: frontend/config.js contains placeholder URLs. Please update with your actual Tableau site URLs."
 else
-    echo "✅ config.js appears to be configured"
+    echo "✅ frontend/config.js appears to be configured"
 fi
 
 echo ""
@@ -122,7 +122,7 @@ fi
 echo ""
 echo "🚀 Next steps:"
 echo "1. Ensure .env file is configured with your Connected App credentials"
-echo "2. Update config.js with your Tableau site URLs"  
+echo "2. Update frontend/config.js with your Tableau site URLs"  
 echo "3. Run: cd docker && docker-compose up"
 echo "4. Open: http://localhost:8088"
 echo ""

@@ -10,7 +10,7 @@ if not exist "README.md" (
     echo ❌ Error: Please run this script from the project root directory
     exit /b 1
 )
-if not exist "index.html" (
+if not exist "frontend\index.html" (
     echo ❌ Error: Please run this script from the project root directory
     exit /b 1
 )
@@ -23,10 +23,10 @@ echo 📁 Checking required files...
 
 set missing_files=0
 
-if exist "index.html" (echo ✅ index.html) else (echo ❌ index.html ^(missing^) & set missing_files=1)
-if exist "styles.css" (echo ✅ styles.css) else (echo ❌ styles.css ^(missing^) & set missing_files=1)
-if exist "app.js" (echo ✅ app.js) else (echo ❌ app.js ^(missing^) & set missing_files=1)
-if exist "config.js" (echo ✅ config.js) else (echo ❌ config.js ^(missing^) & set missing_files=1)
+if exist "frontend\index.html" (echo ✅ frontend\index.html) else (echo ❌ frontend\index.html ^(missing^) & set missing_files=1)
+if exist "frontend\styles.css" (echo ✅ frontend\styles.css) else (echo ❌ frontend\styles.css ^(missing^) & set missing_files=1)
+if exist "frontend\app.js" (echo ✅ frontend\app.js) else (echo ❌ frontend\app.js ^(missing^) & set missing_files=1)
+if exist "frontend\config.js" (echo ✅ frontend\config.js) else (echo ❌ frontend\config.js ^(missing^) & set missing_files=1)
 if exist "auth-server\package.json" (echo ✅ auth-server\package.json) else (echo ❌ auth-server\package.json ^(missing^) & set missing_files=1)
 if exist "auth-server\server.js" (echo ✅ auth-server\server.js) else (echo ❌ auth-server\server.js ^(missing^) & set missing_files=1)
 if exist "auth-server\.env.example" (echo ✅ auth-server\.env.example) else (echo ❌ auth-server\.env.example ^(missing^) & set missing_files=1)
@@ -85,11 +85,11 @@ REM Check config.js
 echo.
 echo ⚙️  Checking frontend configuration...
 
-findstr /C:"your-site" "config.js" >nul
+findstr /C:"your-site" "frontend\config.js" >nul
 if %errorlevel%==0 (
-    echo ⚠️  Warning: config.js contains placeholder URLs. Please update with your actual Tableau site URLs.
+    echo ⚠️  Warning: frontend\config.js contains placeholder URLs. Please update with your actual Tableau site URLs.
 ) else (
-    echo ✅ config.js appears to be configured
+    echo ✅ frontend\config.js appears to be configured
 )
 
 echo.
@@ -106,7 +106,7 @@ if %errorlevel%==0 (echo ✅ Docker ready) else (echo ❌ Docker not ready)
 echo.
 echo 🚀 Next steps:
 echo 1. Ensure .env file is configured with your Connected App credentials
-echo 2. Update config.js with your Tableau site URLs
+echo 2. Update frontend\config.js with your Tableau site URLs
 echo 3. Run: cd docker ^&^& docker-compose up
 echo 4. Open: http://localhost:8088
 echo.

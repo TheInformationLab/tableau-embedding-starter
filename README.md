@@ -24,10 +24,10 @@ The installation guide provides complete instructions for Windows and Mac, assum
 
 This repository contains:
 
-- **frontend**: A static site (`index.html`, `styles.css`, `app.js`, `assets/`) that embeds a Tableau dashboard from Tableau Cloud.
-- **auth-server**: An Express-based Node.js server (`auth-server/server.js`) that generates JWT tokens required by Tableau Connected Apps.
-- **docker**: A Docker Compose configuration to run the static site and auth-server locally.
-- **.github/workflows**: A GitHub Actions workflow to sync the site and auth-server to an AWS S3 bucket on pushes to `main`.
+- **frontend/**: A static site (`index.html`, `styles.css`, `app.js`, `config.js`, `assets/`) that embeds a Tableau dashboard from Tableau Cloud.
+- **auth-server/**: An Express-based Node.js server that generates JWT tokens required by Tableau Connected Apps.
+- **docker/**: A Docker Compose configuration to run the static site and auth-server locally.
+- **.github/workflows/**: A GitHub Actions workflow to sync the site and auth-server to an AWS S3 bucket on pushes to `main`.
 
 ## Prerequisites
 
@@ -39,18 +39,24 @@ This repository contains:
 
 ```text
 ├── README.md
-├── index.html         # Main static page
-├── styles.css         # Page styles
-├── app.js             # Tableau embed logic
-├── config.js          # Frontend configuration (URLs)
-├── assets/            # Static assets (images)
-├── auth-server/       # JWT auth server for Tableau Connected Apps
+├── INSTALLATION.md         # Step-by-step setup guide
+├── verify-setup.sh         # Setup verification (Mac/Linux)
+├── verify-setup.bat        # Setup verification (Windows)
+├── frontend/               # Frontend application
+│   ├── index.html         # Main static page
+│   ├── styles.css         # Page styles
+│   ├── app.js             # Tableau embed logic
+│   ├── config.js          # Frontend configuration (URLs)
+│   └── assets/            # Static assets (images)
+│       └── banner.webp
+├── auth-server/            # JWT auth server for Tableau Connected Apps
 │   ├── package.json
-│   └── server.js
-├── docker/            # Docker Compose files
+│   ├── server.js
+│   └── .env.example
+├── docker/                 # Docker Compose files
 │   ├── docker-compose.yml
 │   └── nginx.conf
-└── .github/workflows/ # CI/CD workflows
+└── .github/workflows/      # CI/CD workflows
     └── deploy.yaml
 ```
 
@@ -65,9 +71,9 @@ TABLEAU_CLIENT_SECRET_ID=your_connected_app_key_id
 TABLEAU_USERNAME=your_tableau_user_email
 ```
 
-Customize `config.js` with your own values for the embed API URL, token endpoint, and viz source:
+Customize `frontend/config.js` with your own values for the embed API URL, token endpoint, and viz source:
 ```js
-// config.js
+// frontend/config.js
 export const EMBED_API_URL = 'https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
 export const TOKEN_URL = 'https://your-token-server/get-tableau-token';
 export const VIZ_SRC = 'https://10ax.online.tableau.com/t/yoursite/views/YourWorkbook/YourView';
