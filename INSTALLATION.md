@@ -26,6 +26,8 @@ Before starting, ensure you have:
 - Basic familiarity with command line/terminal
 - Git installed on your machine
 
+**⚠️ Important for Windows users:** Do NOT clone this repository into cloud storage folders (Google Drive, OneDrive, Dropbox, iCloud). Use a local path like `C:\Users\YourName\Documents\` instead.
+
 ---
 
 ## Step 1: Clone the Repository
@@ -258,8 +260,14 @@ After creating the Connected App, you'll see:
 
 3. **Start the application:**
 
+   **On Mac/Linux:**
    ```bash
    docker-compose up
+   ```
+
+   **On Windows (if you encounter volume mounting issues):**
+   ```cmd
+   docker-compose -f docker-compose.windows.yml up
    ```
 
    **What you should see:**
@@ -268,6 +276,11 @@ After creating the Connected App, you'll see:
    - `auth-server` installing npm packages
    - `nginx` starting up
    - Messages like `Server running on port 3000`
+
+   **Windows Users:** If you see `package.json not found` errors, ensure:
+   - Docker Desktop has access to your drive (Settings → Resources → File Sharing)
+   - Run Command Prompt or PowerShell as Administrator
+   - Use the Windows-specific compose file: `docker-compose -f docker-compose.windows.yml up`
 
 ### 5.2 Verify Services Are Running
 
@@ -321,6 +334,30 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 1. Verify Docker is running: `docker ps`
 2. Check auth-server logs: `docker-compose logs auth-server`
 3. Ensure port 3000 isn't blocked by firewall
+
+#### 🔴 "package.json not found" (Windows)
+
+**Cause:** Docker volume mounting issues on Windows
+**Solutions:**
+
+1. **⚠️ CRITICAL: Avoid cloud storage paths!**
+   - **DO NOT** clone the repository into Google Drive, OneDrive, Dropbox, or iCloud folders
+   - **SOLUTION:** Clone to a local path like `C:\Users\YourName\Documents\tableau-embedding-starter`
+   - Cloud storage sync interferes with Docker volume mounting
+
+2. **Use Windows-specific compose file:**
+   ```cmd
+   docker-compose -f docker-compose.windows.yml up
+   ```
+3. **Enable drive sharing in Docker Desktop:**
+   - Open Docker Desktop → Settings → Resources → File Sharing
+   - Ensure your drive (C:) is shared
+   - Click "Apply & Restart"
+4. **Run as Administrator:**
+   - Right-click Command Prompt or PowerShell
+   - Select "Run as administrator"
+5. **Check Docker path conversion:**
+   - Set environment variable: `set COMPOSE_CONVERT_WINDOWS_PATHS=1`
 
 #### 🔴 "404 Not Found" on localhost:8088
 

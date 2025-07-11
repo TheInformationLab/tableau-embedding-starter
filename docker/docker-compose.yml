@@ -12,7 +12,7 @@ services:
     image: node:18
     working_dir: /usr/src/app
     volumes:
-      - ../auth-server:/usr/src/app
+      - ../auth-server:/usr/src/app:delegated
     ports:
       - "3000:3000"
     environment:
@@ -21,4 +21,21 @@ services:
       TABLEAU_CLIENT_SECRET_ID: ${TABLEAU_CLIENT_SECRET_ID}
       TABLEAU_USERNAME: ${TABLEAU_USERNAME}
       PORT: 3000
-    command: sh -c "npm install && npm start"
+    command: >
+      sh -c "
+        echo 'Contents of /usr/src/app:' &&
+        ls -la /usr/src/app &&
+        echo 'Current working directory:' &&
+        pwd &&
+        if [ -f package.json ]; then
+          echo 'package.json found, installing dependencies...' &&
+          npm install &&
+          echo 'Starting server...' &&
+          npm start
+        else
+          echo 'ERROR: package.json not found in /usr/src/app' &&
+          echo 'Available files:' &&
+          ls -la /usr/src/app &&
+          exit 1
+        fi
+      "

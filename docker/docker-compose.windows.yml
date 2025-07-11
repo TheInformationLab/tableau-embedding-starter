@@ -1,0 +1,46 @@
+services:
+  nginx:
+    image: nginx:latest
+    restart: always
+    ports:
+      - "8088:80"
+    volumes:
+      - ../frontend:/usr/share/nginx/html:ro
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+
+  auth-server:
+    image: node:18
+    working_dir: /usr/src/app
+    volumes:
+      # Windows-specific volume mount syntax
+      - type: bind
+        source: ../auth-server
+        target: /usr/src/app
+        consistency: delegated
+    ports:
+      - "3000:3000"
+    environment:
+      TABLEAU_CLIENT_ID: ${TABLEAU_CLIENT_ID}
+      TABLEAU_CLIENT_SECRET_VALUE: ${TABLEAU_CLIENT_SECRET_VALUE}
+      TABLEAU_CLIENT_SECRET_ID: ${TABLEAU_CLIENT_SECRET_ID}
+      TABLEAU_USERNAME: ${TABLEAU_USERNAME}
+      PORT: 3000
+    command: >
+      sh -c "
+        echo 'Windows Docker - Contents of /usr/src/app:' &&
+        ls -la /usr/src/app &&
+        echo 'Current working directory:' &&
+        pwd &&
+        if [ -f package.json ]; then
+          echo 'package.json found, installing dependencies...' &&
+          npm ci --only=production &&
+          echo 'Starting server...' &&
+          npm start
+        else
+          echo 'ERROR: package.json not found in /usr/src/app' &&
+          echo 'Available files:' &&
+          ls -la /usr/src/app &&
+          echo 'Please ensure Docker has access to your drive in Docker Desktop settings' &&
+          exit 1
+        fi
+      "
