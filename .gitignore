@@ -14,3 +14,4 @@ auth-server/.env
 auth-server/.env
 /auth-server/node_modules
 docker/.env
+auth-server/.env
