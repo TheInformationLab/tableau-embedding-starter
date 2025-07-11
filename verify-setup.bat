@@ -1,0 +1,115 @@
+@echo off
+REM Tableau Embedding Demo - Setup Verification Script (Windows)
+REM This script helps verify your local setup is correct
+
+echo 🔍 Verifying Tableau Embedding Demo Setup...
+echo ==============================================
+
+REM Check if we're in the right directory
+if not exist "README.md" (
+    echo ❌ Error: Please run this script from the project root directory
+    exit /b 1
+)
+if not exist "index.html" (
+    echo ❌ Error: Please run this script from the project root directory
+    exit /b 1
+)
+
+echo ✅ Project root directory confirmed
+
+REM Check for required files
+echo.
+echo 📁 Checking required files...
+
+set missing_files=0
+
+if exist "index.html" (echo ✅ index.html) else (echo ❌ index.html ^(missing^) & set missing_files=1)
+if exist "styles.css" (echo ✅ styles.css) else (echo ❌ styles.css ^(missing^) & set missing_files=1)
+if exist "app.js" (echo ✅ app.js) else (echo ❌ app.js ^(missing^) & set missing_files=1)
+if exist "config.js" (echo ✅ config.js) else (echo ❌ config.js ^(missing^) & set missing_files=1)
+if exist "auth-server\package.json" (echo ✅ auth-server\package.json) else (echo ❌ auth-server\package.json ^(missing^) & set missing_files=1)
+if exist "auth-server\server.js" (echo ✅ auth-server\server.js) else (echo ❌ auth-server\server.js ^(missing^) & set missing_files=1)
+if exist "auth-server\.env.example" (echo ✅ auth-server\.env.example) else (echo ❌ auth-server\.env.example ^(missing^) & set missing_files=1)
+if exist "docker\docker-compose.yml" (echo ✅ docker\docker-compose.yml) else (echo ❌ docker\docker-compose.yml ^(missing^) & set missing_files=1)
+if exist "docker\nginx.conf" (echo ✅ docker\nginx.conf) else (echo ❌ docker\nginx.conf ^(missing^) & set missing_files=1)
+
+if %missing_files%==1 (
+    echo.
+    echo ❌ Missing required files. Please check your repository.
+    exit /b 1
+)
+
+REM Check if .env file exists
+echo.
+echo 🔧 Checking configuration...
+
+if exist "auth-server\.env" (
+    echo ✅ auth-server\.env file exists
+    findstr /C:"your_connected_app_client_id" "auth-server\.env" >nul
+    if %errorlevel%==0 (
+        echo ⚠️  Warning: .env file contains placeholder values. Please update with your actual Connected App credentials.
+    ) else (
+        echo ✅ .env file appears to be configured
+    )
+) else (
+    echo ❌ auth-server\.env file missing
+    echo    Run: copy auth-server\.env.example auth-server\.env
+    echo    Then edit the .env file with your Connected App credentials
+)
+
+REM Check Docker
+echo.
+echo 🐳 Checking Docker...
+
+docker --version >nul 2>&1
+if %errorlevel%==0 (
+    echo ✅ Docker is installed
+    docker info >nul 2>&1
+    if %errorlevel%==0 (
+        echo ✅ Docker daemon is running
+    ) else (
+        echo ❌ Docker daemon is not running. Please start Docker Desktop.
+    )
+) else (
+    echo ❌ Docker is not installed. Please install Docker Desktop.
+)
+
+docker-compose --version >nul 2>&1
+if %errorlevel%==0 (
+    echo ✅ Docker Compose is installed
+) else (
+    echo ❌ Docker Compose is not installed
+)
+
+REM Check config.js
+echo.
+echo ⚙️  Checking frontend configuration...
+
+findstr /C:"your-site" "config.js" >nul
+if %errorlevel%==0 (
+    echo ⚠️  Warning: config.js contains placeholder URLs. Please update with your actual Tableau site URLs.
+) else (
+    echo ✅ config.js appears to be configured
+)
+
+echo.
+echo 📋 Summary:
+echo ===========
+
+if %missing_files%==0 (echo ✅ All required files present) else (echo ❌ Missing files detected)
+
+if exist "auth-server\.env" (echo ✅ Environment file exists) else (echo ❌ Environment file missing)
+
+docker info >nul 2>&1
+if %errorlevel%==0 (echo ✅ Docker ready) else (echo ❌ Docker not ready)
+
+echo.
+echo 🚀 Next steps:
+echo 1. Ensure .env file is configured with your Connected App credentials
+echo 2. Update config.js with your Tableau site URLs
+echo 3. Run: cd docker ^&^& docker-compose up
+echo 4. Open: http://localhost:8088
+echo.
+echo 📖 For detailed instructions, see: INSTALLATION.md
+
+pause

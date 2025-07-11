@@ -7,15 +7,64 @@ body {
     background-color: #f4f4f4;
 }
 
+/* Loading spinner */
+.loading-spinner {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    font-size: 1.2rem;
+    color: #666;
+}
+
+.loading-spinner::after {
+    content: '';
+    width: 20px;
+    height: 20px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #333;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-left: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
 /* Error banner shown when Tableau fails to load */
 .error-banner {
     background-color: #fee;
     color: #900;
-    padding: 1rem;
+    padding: 1.5rem;
     margin: 1rem 0;
     text-align: center;
     border: 1px solid #900;
+    border-radius: 5px;
+}
+
+.error-banner h3 {
+    margin: 0 0 0.5rem 0;
+    font-size: 1.1rem;
+}
+
+.error-banner p {
+    margin: 0.5rem 0;
+}
+
+.error-banner button {
+    background-color: #900;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 3px;
     cursor: pointer;
+    margin-top: 0.5rem;
+}
+
+.error-banner button:hover {
+    background-color: #700;
 }
 
 header {
@@ -59,6 +108,7 @@ nav ul li a {
 
 main {
     padding: 2rem;
+    margin-bottom: 80px; /* Add space for fixed footer */
 }
 
 #intro {

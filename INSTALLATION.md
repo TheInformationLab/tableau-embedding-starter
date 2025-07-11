@@ -1,0 +1,321 @@
+# Installation Guide
+
+This guide provides step-by-step instructions for deploying the Tableau Embedding Showcase locally on Windows or Mac. Perfect for demos and testing Connected Apps integration.
+
+## Table of Contents
+- [Prerequisites](#prerequisites)
+- [Step 1: Clone the Repository](#step-1-clone-the-repository)
+- [Step 2: Set Up Tableau Connected Apps](#step-2-set-up-tableau-connected-apps)
+- [Step 3: Configure Environment Variables](#step-3-configure-environment-variables)
+- [Step 4: Install Docker](#step-4-install-docker)
+- [Step 5: Run the Application](#step-5-run-the-application)
+- [Step 6: Access Your Dashboard](#step-6-access-your-dashboard)
+- [Troubleshooting](#troubleshooting)
+- [Customization](#customization)
+
+---
+
+## Prerequisites
+
+Before starting, ensure you have:
+- A Tableau Cloud site with admin access
+- A published dashboard/view you want to embed
+- Basic familiarity with command line/terminal
+- Git installed on your machine
+
+---
+
+## Step 1: Clone the Repository
+
+### On Windows (Command Prompt or PowerShell):
+```cmd
+git clone https://github.com/your-username/jmac-tableau-showcase.git
+cd jmac-tableau-showcase
+```
+
+### On Mac (Terminal):
+```bash
+git clone https://github.com/your-username/jmac-tableau-showcase.git
+cd jmac-tableau-showcase
+```
+
+### 1.1 Verify Your Setup (Optional)
+
+Run the verification script to check if everything is ready:
+
+**On Windows:**
+```cmd
+verify-setup.bat
+```
+
+**On Mac:**
+```bash
+./verify-setup.sh
+```
+
+This will check for required files, Docker installation, and configuration status.
+
+---
+
+## Step 2: Set Up Tableau Connected Apps
+
+### 2.1 Create a Connected App in Tableau Cloud
+
+1. **Log into your Tableau Cloud site** as an admin
+2. **Navigate to Settings** → **Connected Apps**
+3. **Click "Create Connected App"**
+4. **Fill in the details:**
+   - **Connected App Name:** `Embedding Demo` (or your preferred name)
+   - **Application Type:** `Direct Trust`
+   - **Domain Allowlist:** `http://localhost:8088` (for local development)
+
+### 2.2 Note Down Your Credentials
+
+After creating the Connected App, you'll see:
+- **Client ID** (e.g., `abc123def-456g-789h-012i-345jklmnopqr`)
+- **Secret ID** (e.g., `a1b2c3d4-e5f6-7890-abcd-ef1234567890`)
+- **Secret Value** (e.g., `ABCDEFabcdef1234567890+/=`)
+
+⚠️ **Important:** Copy these values immediately - the Secret Value won't be shown again!
+
+---
+
+## Step 3: Configure Environment Variables
+
+### 3.1 Set Up Auth Server Environment
+
+1. **Navigate to the auth-server directory:**
+   ```bash
+   cd auth-server
+   ```
+
+2. **Create your environment file:**
+   
+   **On Windows:**
+   ```cmd
+   copy .env.example .env
+   ```
+   
+   **On Mac:**
+   ```bash
+   cp .env.example .env
+   ```
+
+3. **Edit the `.env` file** with your values:
+   ```bash
+   # Use any text editor (Notepad on Windows, TextEdit on Mac, or VS Code)
+   notepad .env        # Windows
+   open -t .env        # Mac
+   code .env           # VS Code
+   ```
+
+4. **Replace the placeholder values:**
+   ```env
+   TABLEAU_CLIENT_ID=your_actual_client_id_here
+   TABLEAU_CLIENT_SECRET_VALUE=your_actual_secret_value_here
+   TABLEAU_CLIENT_SECRET_ID=your_actual_secret_id_here
+   TABLEAU_USERNAME=your.email@company.com
+   PORT=3000
+   ```
+
+### 3.2 Configure Frontend URLs
+
+1. **Go back to the root directory:**
+   ```bash
+   cd ..
+   ```
+
+2. **Edit `config.js`** to point to your Tableau site and dashboard:
+   ```javascript
+   export const EMBED_API_URL = 
+     'https://your-site.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+   export const TOKEN_URL = 
+     'http://localhost:3000/get-tableau-token';
+   export const VIZ_SRC = 
+     'https://your-site.online.tableau.com/t/your-site-name/views/YourWorkbook/YourView';
+   ```
+
+   **How to find your VIZ_SRC:**
+   - Open your dashboard in Tableau Cloud
+   - Copy the URL from your browser
+   - Remove any `?` parameters from the end
+
+---
+
+## Step 4: Install Docker
+
+### On Windows:
+
+1. **Download Docker Desktop** from [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
+2. **Run the installer** and follow the setup wizard
+3. **Start Docker Desktop** from the Start menu
+4. **Verify installation** in Command Prompt:
+   ```cmd
+   docker --version
+   docker-compose --version
+   ```
+
+### On Mac:
+
+1. **Download Docker Desktop** from [docker.com/products/docker-desktop](https://www.docker.com/products/docker-desktop/)
+2. **Drag Docker to Applications** folder
+3. **Launch Docker** from Applications
+4. **Verify installation** in Terminal:
+   ```bash
+   docker --version
+   docker-compose --version
+   ```
+
+**Note:** You may need to restart your computer after installation.
+
+---
+
+## Step 5: Run the Application
+
+### 5.1 Start Docker Services
+
+1. **Navigate to the docker directory:**
+   ```bash
+   cd docker
+   ```
+
+2. **Create environment file for Docker:**
+   
+   **On Windows:**
+   ```cmd
+   copy ..\.env.example .env
+   ```
+   
+   **On Mac:**
+   ```bash
+   cp ../auth-server/.env .env
+   ```
+
+3. **Start the application:**
+   ```bash
+   docker-compose up
+   ```
+
+   **What you should see:**
+   - Docker downloading images (first time only)
+   - `auth-server` installing npm packages
+   - `nginx` starting up
+   - Messages like `Server running on port 3000`
+
+### 5.2 Verify Services Are Running
+
+You should see output similar to:
+```
+auth-server_1  | Server starting with Tableau Client ID: abc123def...
+auth-server_1  | Server running on port 3000
+nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start up
+```
+
+---
+
+## Step 6: Access Your Dashboard
+
+1. **Open your browser** and go to: `http://localhost:8088`
+
+2. **What you should see:**
+   - The webpage loads with your banner
+   - A loading spinner appears
+   - Your Tableau dashboard embeds successfully
+
+### Success Indicators:
+- ✅ Page loads without errors
+- ✅ Loading spinner appears briefly
+- ✅ Tableau dashboard displays
+- ✅ You can interact with the dashboard
+
+---
+
+## Troubleshooting
+
+### Common Issues:
+
+#### 🔴 "Failed to load dashboard" Error
+**Cause:** Authentication or configuration issue
+**Solutions:**
+1. Check your `.env` file has correct Connected App credentials
+2. Verify your `TABLEAU_USERNAME` matches a user on your Tableau site
+3. Ensure your Connected App domain allowlist includes `http://localhost:8088`
+
+#### 🔴 "Connection refused" or "Can't reach server"
+**Cause:** Auth server not running
+**Solutions:**
+1. Verify Docker is running: `docker ps`
+2. Check auth-server logs: `docker-compose logs auth-server`
+3. Ensure port 3000 isn't blocked by firewall
+
+#### 🔴 "404 Not Found" on localhost:8088
+**Cause:** Nginx configuration issue
+**Solutions:**
+1. Check nginx logs: `docker-compose logs nginx`
+2. Verify files are mounted correctly
+3. Restart Docker: `docker-compose down && docker-compose up`
+
+#### 🔴 "Visualization not found" Error
+**Cause:** Incorrect dashboard URL
+**Solutions:**
+1. Double-check your `VIZ_SRC` in `config.js`
+2. Ensure the dashboard is published and accessible
+3. Verify the URL by accessing it directly in browser
+
+### Getting Detailed Logs:
+
+```bash
+# View all logs
+docker-compose logs
+
+# View specific service logs
+docker-compose logs auth-server
+docker-compose logs nginx
+
+# Follow logs in real-time
+docker-compose logs -f
+```
+
+### Fresh Start:
+
+If things get messy, reset everything:
+```bash
+# Stop all services
+docker-compose down
+
+# Remove containers and start fresh
+docker-compose down --volumes
+docker-compose up --build
+```
+
+---
+
+## Customization
+
+### Change the Dashboard:
+1. Update `VIZ_SRC` in `config.js` with your new dashboard URL
+2. Restart: `docker-compose restart`
+
+### Modify Styling:
+1. Edit `styles.css` for appearance changes
+2. Changes reflect immediately (no restart needed)
+
+### Add More Dashboards:
+1. Copy the embedding code pattern from `app.js`
+2. Create additional container divs in `index.html`
+3. Modify the initialization function
+
+### Deploy to Production:
+1. Update domain allowlist in Connected App
+2. Change `TOKEN_URL` in `config.js` to your production auth server
+3. Use proper HTTPS certificates
+
+---
+
+## Need Help?
+
+- **Tableau Connected Apps Documentation:** [help.tableau.com](https://help.tableau.com/current/online/en-us/connected_apps.htm)
+- **Tableau Embedding API v3:** [help.tableau.com](https://help.tableau.com/current/api/embedding_api/en-us/index.html)
+- **Docker Documentation:** [docs.docker.com](https://docs.docker.com/)
+
+For project-specific issues, check the main [README.md](README.md) or create an issue in the repository.

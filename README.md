@@ -1,14 +1,24 @@
 # Tableau Embedding Demo
 
-A small demo project showing how to embed a Tableau dashboard in a static website using Tableau's Embedding API v3 and a minimal Node.js auth server to issue JWT tokens via Tableau Connected Apps.
+A production-ready demo project showing how to embed Tableau dashboards using Tableau's Embedding API v3 and Connected Apps authentication. Perfect for quick demos and as a reference implementation.
+
+## 🚀 Quick Start
+
+**Want to get this running locally in 10 minutes?**
+
+👉 **[Follow the Step-by-Step Installation Guide](INSTALLATION.md)** 👈
+
+The installation guide provides complete instructions for Windows and Mac, assuming you're starting from scratch.
 
 ## Table of Contents
+- [Quick Start](#-quick-start)
 - [Overview](#overview)
 - [Prerequisites](#prerequisites)
 - [Project Structure](#project-structure)
 - [Configuration](#configuration)
 - [Local Development](#local-development)
 - [Deployment](#deployment)
+- [Troubleshooting](#troubleshooting)
 
 ## Overview
 
@@ -65,14 +75,36 @@ export const VIZ_SRC = 'https://10ax.online.tableau.com/t/yoursite/views/YourWor
 
 ## Local Development
 
-Start both the static site and auth-server via Docker Compose:
+### Quick Method (Recommended)
+👉 **[Follow the Installation Guide](INSTALLATION.md)** for detailed step-by-step instructions.
 
-```bash
-cd docker
-docker-compose up
-```
+### Summary for Experienced Users
+1. Clone repo and configure `.env` file in `auth-server/`
+2. Update `config.js` with your Tableau site URLs
+3. Install Docker and run:
+   ```bash
+   cd docker
+   docker-compose up
+   ```
+4. Browse to `http://localhost:8088`
 
-Then browse to `http://localhost:8088` to view the embedded Tableau dashboard.
+**💡 Tip:** Run `./verify-setup.sh` (Mac) or `verify-setup.bat` (Windows) to check your setup before starting.
+
+## Troubleshooting
+
+Common issues and solutions:
+
+### Dashboard Won't Load
+- ✅ Check Connected App credentials in `.env`
+- ✅ Verify domain allowlist includes `http://localhost:8088`
+- ✅ Confirm dashboard URL in `config.js` is correct
+
+### Server Errors
+- ✅ Ensure Docker is running: `docker ps`
+- ✅ Check logs: `docker-compose logs auth-server`
+- ✅ Verify environment variables are set
+
+**For detailed troubleshooting:** See the [Installation Guide](INSTALLATION.md#troubleshooting)
 
 ## Deployment
 
