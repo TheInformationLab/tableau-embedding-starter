@@ -3,6 +3,7 @@
 This guide provides step-by-step instructions for deploying the Tableau Embedding Showcase locally on Windows or Mac. Perfect for demos and testing Connected Apps integration.
 
 ## Table of Contents
+
 - [Prerequisites](#prerequisites)
 - [Step 1: Clone the Repository](#step-1-clone-the-repository)
 - [Step 2: Set Up Tableau Connected Apps](#step-2-set-up-tableau-connected-apps)
@@ -18,6 +19,7 @@ This guide provides step-by-step instructions for deploying the Tableau Embeddin
 ## Prerequisites
 
 Before starting, ensure you have:
+
 - A Tableau Cloud site with admin access
 - A published dashboard/view you want to embed
 - Docker Desktop installed (handles Node.js automatically)
@@ -29,12 +31,14 @@ Before starting, ensure you have:
 ## Step 1: Clone the Repository
 
 ### On Windows (Command Prompt or PowerShell):
+
 ```cmd
 git clone https://github.com/til-jmac/tableau-embedding-starter.git
 cd tableau-embedding-starter
 ```
 
 ### On Mac (Terminal):
+
 ```bash
 git clone https://github.com/til-jmac/tableau-embedding-starter.git
 cd tableau-embedding-starter
@@ -45,11 +49,13 @@ cd tableau-embedding-starter
 Run the verification script to check if everything is ready:
 
 **On Windows:**
+
 ```cmd
 verify-setup.bat
 ```
 
 **On Mac:**
+
 ```bash
 ./verify-setup.sh
 ```
@@ -73,11 +79,10 @@ This will check for required files, Docker installation, and configuration statu
 ### 2.2 Note Down Your Credentials
 
 After creating the Connected App, you'll see:
+
 - **Client ID** (e.g., `abc123def-456g-789h-012i-345jklmnopqr`)
 - **Secret ID** (e.g., `a1b2c3d4-e5f6-7890-abcd-ef1234567890`)
 - **Secret Value** (e.g., `ABCDEFabcdef1234567890+/=`)
-
-⚠️ **Important:** Copy these values immediately - the Secret Value won't be shown again!
 
 ---
 
@@ -86,23 +91,27 @@ After creating the Connected App, you'll see:
 ### 3.1 Set Up Auth Server Environment
 
 1. **Navigate to the auth-server directory:**
+
    ```bash
    cd auth-server
    ```
 
 2. **Create your environment file:**
-   
+
    **On Windows:**
+
    ```cmd
    copy .env.example .env
    ```
-   
+
    **On Mac:**
+
    ```bash
    cp .env.example .env
    ```
 
 3. **Edit the `.env` file** with your values:
+
    ```bash
    # Use any text editor (Notepad on Windows, TextEdit on Mac, or VS Code)
    notepad .env        # Windows
@@ -122,6 +131,7 @@ After creating the Connected App, you'll see:
 ### 3.2 Configure Frontend URLs
 
 1. **Go back to the root directory:**
+
    ```bash
    cd ..
    ```
@@ -129,18 +139,21 @@ After creating the Connected App, you'll see:
 2. **Create and configure `frontend/config.js`** from the template:
 
    **a. Copy the template file:**
-   
+
    **On Windows:**
+
    ```cmd
    copy frontend\config.example.js frontend\config.js
    ```
-   
+
    **On Mac:**
+
    ```bash
    cp frontend/config.example.js frontend/config.js
    ```
 
    **b. Edit the new config file:**
+
    ```bash
    # Use any text editor (Notepad on Windows, TextEdit on Mac, or VS Code)
    notepad frontend\config.js        # Windows
@@ -149,31 +162,34 @@ After creating the Connected App, you'll see:
    ```
 
    **c. Replace the placeholder values:**
+
    ```javascript
    // Replace YOUR_TABLEAU_SITE with your actual Tableau Cloud site name
-   export const EMBED_API_URL = 
-     'https://mysite.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+   export const EMBED_API_URL =
+     "https://mysite.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js";
 
    // Keep as localhost:3000 for local development (points to auth-server)
-   export const TOKEN_URL = 
-     'http://localhost:3000/get-tableau-token';
+   export const TOKEN_URL = "http://localhost:3000/get-tableau-token";
 
-   // Replace with your actual dashboard URL  
-   export const VIZ_SRC = 
-     'https://mysite.online.tableau.com/t/mycompany/views/Sales/Dashboard1';
+   // Replace with your actual dashboard URL
+   export const VIZ_SRC =
+     "https://mysite.online.tableau.com/t/mycompany/views/Sales/Dashboard1";
    ```
 
    **Step-by-step configuration:**
-   
-   **a. Find your Tableau site name:**
+
+   **a. Find your Tableau pod name:**
+
    - Look at your Tableau Cloud URL when logged in
-   - If your URL is `https://10ax.online.tableau.com/...`, then `10ax` is your site name
-   
+   - If your URL is `https://10ax.online.tableau.com/...`, then `10ax` is your pod name
+
    **b. Configure EMBED_API_URL:**
+
    - Replace `YOUR_TABLEAU_SITE` with your site name
    - Example: `https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js`
-   
+
    **c. Configure VIZ_SRC:**
+
    - Open your dashboard in Tableau Cloud
    - **CRITICAL:** Convert the browser URL to embedding format:
      - ❌ Browser URL: `https://10ax.online.tableau.com/#/site/mysite/views/Sales/Dashboard1`
@@ -181,8 +197,9 @@ After creating the Connected App, you'll see:
      - **Change `#/site/` to `/t/`** in the URL
    - Remove any `?` parameters from the end
    - Use the embedding format URL as your VIZ_SRC value
-   
+
    **d. TOKEN_URL:**
+
    - Keep as `http://localhost:3000/get-tableau-token` for local development
 
 ---
@@ -220,28 +237,33 @@ After creating the Connected App, you'll see:
 ### 5.1 Start Docker Services
 
 1. **Navigate to the docker directory:**
+
    ```bash
    cd docker
    ```
 
 2. **Create environment file for Docker:**
-   
+
    **On Windows:**
+
    ```cmd
    copy ..\.env.example .env
    ```
-   
+
    **On Mac:**
+
    ```bash
    cp ../auth-server/.env .env
    ```
 
 3. **Start the application:**
+
    ```bash
    docker-compose up
    ```
 
    **What you should see:**
+
    - Docker downloading images (first time only)
    - `auth-server` installing npm packages
    - `nginx` starting up
@@ -250,6 +272,7 @@ After creating the Connected App, you'll see:
 ### 5.2 Verify Services Are Running
 
 You should see output similar to:
+
 ```
 auth-server_1  | Server starting with Tableau Client ID: abc123def...
 auth-server_1  | Server running on port 3000
@@ -268,6 +291,7 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
    - Your Tableau dashboard embeds successfully
 
 ### Success Indicators:
+
 - ✅ Page loads without errors
 - ✅ Loading spinner appears briefly
 - ✅ Tableau dashboard displays
@@ -280,37 +304,45 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 ### Common Issues:
 
 #### 🔴 "Failed to load dashboard" Error
+
 **Cause:** Authentication or configuration issue
 **Solutions:**
+
 1. **Check Connected App domain allowlist** - Most common issue! Ensure `http://localhost:8088` is added to your Connected App's domain allowlist in Tableau Cloud
 2. Check your `.env` file has correct Connected App credentials (remove quotes except around the secret value)
 3. Verify your `TABLEAU_USERNAME` matches a user on your Tableau site
 4. Ensure dashboard URL uses embedding format (`/t/` not `#/site/`)
 
 #### 🔴 "Connection refused" or "Can't reach server"
+
 **Cause:** Auth server not running
 **Solutions:**
+
 1. Verify Docker is running: `docker ps`
 2. Check auth-server logs: `docker-compose logs auth-server`
 3. Ensure port 3000 isn't blocked by firewall
 
 #### 🔴 "404 Not Found" on localhost:8088
+
 **Cause:** Nginx configuration issue
 **Solutions:**
+
 1. Check nginx logs: `docker-compose logs nginx`
 2. Verify files are mounted correctly
 3. Restart Docker: `docker-compose down && docker-compose up`
 
 #### 🔴 "Visualization not found" Error
+
 **Cause:** Incorrect dashboard URL format or placeholder values still present
 **Solutions:**
+
 1. **Check URL format** - Most common issue! Ensure you're using embedding format:
    - ❌ Browser format: `https://site.online.tableau.com/#/site/mysite/views/Dashboard/View`
    - ✅ Embedding format: `https://site.online.tableau.com/t/mysite/views/Dashboard/View`
    - **Change `#/site/` to `/t/`** in your VIZ_SRC URL
 2. Check that you've replaced all placeholder values in `frontend/config.js`:
    - `YOUR_TABLEAU_SITE` → your actual site name
-   - `YOUR_SITE_NAME` → your site name in the URL path  
+   - `YOUR_SITE_NAME` → your site name in the URL path
    - `YOUR_WORKBOOK` → your workbook name
    - `YOUR_VIEW` → your dashboard/view name
 3. Ensure the dashboard is published and accessible
@@ -334,6 +366,7 @@ docker-compose logs -f
 ### Fresh Start:
 
 If things get messy, reset everything:
+
 ```bash
 # Stop all services
 docker-compose down
@@ -348,25 +381,31 @@ docker-compose up --build
 ## Customization
 
 ### Change the Dashboard:
+
 1. Update `VIZ_SRC` in `frontend/config.js` with your new dashboard URL
 2. Restart: `docker-compose restart`
 
 ### Modify Styling:
+
 1. Edit `frontend/styles.css` for appearance changes
 2. Changes reflect immediately (no restart needed)
 
 ### Add More Dashboards:
+
 1. Copy the embedding code pattern from `frontend/app.js`
 2. Create additional container divs in `frontend/index.html`
 3. Modify the initialization function
 
 ### Share Your Configuration:
+
 Your `frontend/config.js` is git-ignored, so it won't be accidentally committed. To share your setup:
+
 1. Update `frontend/config.example.js` with generic examples
 2. Commit and push the example file
 3. Team members copy and customize their own `config.js`
 
 ### Deploy to Production (Optional):
+
 The included GitHub Actions workflow can deploy to AWS S3, but requires additional setup:
 
 1. **Set up AWS infrastructure** (S3 static hosting, Lambda for auth-server, etc.)
