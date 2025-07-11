@@ -5,8 +5,33 @@ services:
     ports:
       - "8088:80"
     volumes:
-      - ../frontend:/usr/share/nginx/html:ro
-      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      # Windows-specific volume mount syntax for frontend files
+      - type: bind
+        source: ../frontend
+        target: /usr/share/nginx/html
+        read_only: true
+        consistency: delegated
+      - type: bind
+        source: ./nginx.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+        consistency: delegated
+    command: >
+      sh -c "
+        echo 'Windows Docker - Contents of nginx html directory:' &&
+        ls -la /usr/share/nginx/html &&
+        echo 'Checking for index.html:' &&
+        if [ -f /usr/share/nginx/html/index.html ]; then
+          echo 'index.html found!' &&
+          ls -la /usr/share/nginx/html/index.html
+        else
+          echo 'ERROR: index.html not found in /usr/share/nginx/html' &&
+          echo 'Available files:' &&
+          ls -la /usr/share/nginx/html
+        fi &&
+        echo 'Starting nginx...' &&
+        nginx -g 'daemon off;'
+      "
 
   auth-server:
     image: node:18

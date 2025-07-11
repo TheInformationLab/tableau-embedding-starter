@@ -359,14 +359,53 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 5. **Check Docker path conversion:**
    - Set environment variable: `set COMPOSE_CONVERT_WINDOWS_PATHS=1`
 
-#### 🔴 "404 Not Found" on localhost:8088
+#### 🔴 "Cannot GET /" or "404 Not Found" on localhost:8088
 
-**Cause:** Nginx configuration issue
+**Cause:** Frontend files not properly mounted in nginx container
 **Solutions:**
 
-1. Check nginx logs: `docker-compose logs nginx`
-2. Verify files are mounted correctly
-3. Restart Docker: `docker-compose down && docker-compose up`
+1. **Check if you created `frontend/config.js`** - Most common cause!
+   ```bash
+   # Navigate to project root first
+   cd path/to/tableau-embedding-starter
+   
+   # Check if config.js exists
+   dir frontend\config.js        # Windows
+   ls frontend/config.js         # Mac
+   
+   # If missing, create it from template
+   copy frontend\config.example.js frontend\config.js    # Windows
+   cp frontend/config.example.js frontend/config.js      # Mac
+   ```
+
+2. **For Windows users, use Windows-specific compose file:**
+   ```cmd
+   docker-compose down
+   docker-compose -f docker-compose.windows.yml up
+   ```
+
+3. **Check nginx container logs for detailed diagnostics:**
+   ```bash
+   docker-compose logs nginx
+   ```
+   Look for "index.html found!" or "ERROR: index.html not found"
+
+4. **Verify Docker drive access (Windows):**
+   - Open Docker Desktop → Settings → Resources → File Sharing
+   - Ensure your drive (C:) is shared and restart Docker
+
+5. **Ensure you're in the correct directory:**
+   ```bash
+   # You should see these folders: auth-server, docker, frontend
+   dir     # Windows
+   ls      # Mac
+   ```
+
+6. **Fresh restart:**
+   ```bash
+   docker-compose down
+   docker-compose up --build
+   ```
 
 #### 🔴 "Visualization not found" Error
 
