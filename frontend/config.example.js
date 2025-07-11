@@ -15,6 +15,9 @@ export const TOKEN_URL =
   'http://localhost:3000/get-tableau-token';
 
 // Replace with your actual dashboard URL from Tableau Cloud
-// Format: https://YOUR_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW
+// IMPORTANT: Use the EMBEDDING format, NOT the browser URL format
+// ❌ Browser format: https://site.online.tableau.com/#/site/mysite/views/Dashboard/View  
+// ✅ Embedding format: https://site.online.tableau.com/t/mysite/views/Dashboard/View
+// Note: Replace #/site/ with /t/ for embedding
 export const VIZ_SRC = 
   'https://YOUR_TABLEAU_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW';

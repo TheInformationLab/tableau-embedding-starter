@@ -175,9 +175,12 @@ After creating the Connected App, you'll see:
    
    **c. Configure VIZ_SRC:**
    - Open your dashboard in Tableau Cloud
-   - Copy the URL from your browser (e.g., `https://10ax.online.tableau.com/t/mysite/views/Sales/Dashboard1`)
+   - **CRITICAL:** Convert the browser URL to embedding format:
+     - ❌ Browser URL: `https://10ax.online.tableau.com/#/site/mysite/views/Sales/Dashboard1`
+     - ✅ Embedding URL: `https://10ax.online.tableau.com/t/mysite/views/Sales/Dashboard1`
+     - **Change `#/site/` to `/t/`** in the URL
    - Remove any `?` parameters from the end
-   - Use this as your VIZ_SRC value
+   - Use the embedding format URL as your VIZ_SRC value
    
    **d. TOKEN_URL:**
    - Keep as `http://localhost:3000/get-tableau-token` for local development
@@ -279,9 +282,10 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 #### 🔴 "Failed to load dashboard" Error
 **Cause:** Authentication or configuration issue
 **Solutions:**
-1. Check your `.env` file has correct Connected App credentials
-2. Verify your `TABLEAU_USERNAME` matches a user on your Tableau site
-3. Ensure your Connected App domain allowlist includes `http://localhost:8088`
+1. **Check Connected App domain allowlist** - Most common issue! Ensure `http://localhost:8088` is added to your Connected App's domain allowlist in Tableau Cloud
+2. Check your `.env` file has correct Connected App credentials (remove quotes except around the secret value)
+3. Verify your `TABLEAU_USERNAME` matches a user on your Tableau site
+4. Ensure dashboard URL uses embedding format (`/t/` not `#/site/`)
 
 #### 🔴 "Connection refused" or "Can't reach server"
 **Cause:** Auth server not running
@@ -298,16 +302,20 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 3. Restart Docker: `docker-compose down && docker-compose up`
 
 #### 🔴 "Visualization not found" Error
-**Cause:** Incorrect dashboard URL or placeholder values still present
+**Cause:** Incorrect dashboard URL format or placeholder values still present
 **Solutions:**
-1. Check that you've replaced all placeholder values in `frontend/config.js`:
+1. **Check URL format** - Most common issue! Ensure you're using embedding format:
+   - ❌ Browser format: `https://site.online.tableau.com/#/site/mysite/views/Dashboard/View`
+   - ✅ Embedding format: `https://site.online.tableau.com/t/mysite/views/Dashboard/View`
+   - **Change `#/site/` to `/t/`** in your VIZ_SRC URL
+2. Check that you've replaced all placeholder values in `frontend/config.js`:
    - `YOUR_TABLEAU_SITE` → your actual site name
-   - `YOUR_SITE_NAME` → your site name in the URL path
+   - `YOUR_SITE_NAME` → your site name in the URL path  
    - `YOUR_WORKBOOK` → your workbook name
    - `YOUR_VIEW` → your dashboard/view name
-2. Ensure the dashboard is published and accessible
-3. Verify the URL by accessing it directly in browser
-4. Run `./verify-setup.sh` to check for remaining placeholders
+3. Ensure the dashboard is published and accessible
+4. Verify the URL works by testing the embedding format URL in browser
+5. Run `./verify-setup.sh` to check for remaining placeholders
 
 ### Getting Detailed Logs:
 

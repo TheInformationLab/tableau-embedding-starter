@@ -96,6 +96,11 @@ if [ -f "frontend/config.js" ]; then
         echo "⚠️  Warning: frontend/config.js contains placeholder values. Please replace:"
         echo "   - YOUR_TABLEAU_SITE with your Tableau Cloud site name"
         echo "   - YOUR_SITE_NAME, YOUR_WORKBOOK, YOUR_VIEW with your dashboard details"
+    elif grep -q "#/site/" "frontend/config.js"; then
+        echo "⚠️  Warning: VIZ_SRC uses browser format URL. For embedding, change:"
+        echo "   - From: https://site.online.tableau.com/#/site/mysite/views/..."
+        echo "   - To:   https://site.online.tableau.com/t/mysite/views/..."
+        echo "   - Replace '#/site/' with '/t/' in your dashboard URL"
     else
         echo "✅ frontend/config.js appears to be configured"
     fi
