@@ -126,12 +126,33 @@ After creating the Connected App, you'll see:
    cd ..
    ```
 
-2. **Edit `frontend/config.js`** to replace the placeholder values with your Tableau site details:
+2. **Create and configure `frontend/config.js`** from the template:
 
+   **a. Copy the template file:**
+   
+   **On Windows:**
+   ```cmd
+   copy frontend\config.example.js frontend\config.js
+   ```
+   
+   **On Mac:**
+   ```bash
+   cp frontend/config.example.js frontend/config.js
+   ```
+
+   **b. Edit the new config file:**
+   ```bash
+   # Use any text editor (Notepad on Windows, TextEdit on Mac, or VS Code)
+   notepad frontend\config.js        # Windows
+   open -t frontend/config.js        # Mac
+   code frontend/config.js           # VS Code
+   ```
+
+   **c. Replace the placeholder values:**
    ```javascript
    // Replace YOUR_TABLEAU_SITE with your actual Tableau Cloud site name
    export const EMBED_API_URL = 
-     'https://YOUR_TABLEAU_SITE.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+     'https://mysite.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
 
    // Keep as localhost:3000 for local development (points to auth-server)
    export const TOKEN_URL = 
@@ -139,7 +160,7 @@ After creating the Connected App, you'll see:
 
    // Replace with your actual dashboard URL  
    export const VIZ_SRC = 
-     'https://YOUR_TABLEAU_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW';
+     'https://mysite.online.tableau.com/t/mycompany/views/Sales/Dashboard1';
    ```
 
    **Step-by-step configuration:**
@@ -330,6 +351,12 @@ docker-compose up --build
 1. Copy the embedding code pattern from `frontend/app.js`
 2. Create additional container divs in `frontend/index.html`
 3. Modify the initialization function
+
+### Share Your Configuration:
+Your `frontend/config.js` is git-ignored, so it won't be accidentally committed. To share your setup:
+1. Update `frontend/config.example.js` with generic examples
+2. Commit and push the example file
+3. Team members copy and customize their own `config.js`
 
 ### Deploy to Production (Optional):
 The included GitHub Actions workflow can deploy to AWS S3, but requires additional setup:

@@ -22,7 +22,7 @@ required_files=(
     "frontend/index.html"
     "frontend/styles.css" 
     "frontend/app.js"
-    "frontend/config.js"
+    "frontend/config.example.js"
     "auth-server/package.json"
     "auth-server/server.js"
     "auth-server/.env.example"
@@ -91,12 +91,18 @@ fi
 echo ""
 echo "⚙️  Checking frontend configuration..."
 
-if grep -q "YOUR_TABLEAU_SITE\|YOUR_SITE_NAME\|YOUR_WORKBOOK\|YOUR_VIEW" "frontend/config.js"; then
-    echo "⚠️  Warning: frontend/config.js contains placeholder values. Please replace:"
-    echo "   - YOUR_TABLEAU_SITE with your Tableau Cloud site name"
-    echo "   - YOUR_SITE_NAME, YOUR_WORKBOOK, YOUR_VIEW with your dashboard details"
+if [ -f "frontend/config.js" ]; then
+    if grep -q "YOUR_TABLEAU_SITE\|YOUR_SITE_NAME\|YOUR_WORKBOOK\|YOUR_VIEW" "frontend/config.js"; then
+        echo "⚠️  Warning: frontend/config.js contains placeholder values. Please replace:"
+        echo "   - YOUR_TABLEAU_SITE with your Tableau Cloud site name"
+        echo "   - YOUR_SITE_NAME, YOUR_WORKBOOK, YOUR_VIEW with your dashboard details"
+    else
+        echo "✅ frontend/config.js appears to be configured"
+    fi
 else
-    echo "✅ frontend/config.js appears to be configured"
+    echo "❌ frontend/config.js file missing"
+    echo "   Run: cp frontend/config.example.js frontend/config.js"
+    echo "   Then edit the config.js file with your Tableau site details"
 fi
 
 echo ""
@@ -115,6 +121,12 @@ else
     echo "❌ Environment file missing"
 fi
 
+if [ -f "frontend/config.js" ]; then
+    echo "✅ Frontend config file exists"
+else
+    echo "❌ Frontend config file missing"
+fi
+
 if command -v docker &> /dev/null && docker info &> /dev/null; then
     echo "✅ Docker ready"
 else
@@ -124,7 +136,7 @@ fi
 echo ""
 echo "🚀 Next steps:"
 echo "1. Ensure .env file is configured with your Connected App credentials"
-echo "2. Update frontend/config.js with your Tableau site URLs"  
+echo "2. Create and configure frontend/config.js from config.example.js"  
 echo "3. Run: cd docker && docker-compose up"
 echo "4. Open: http://localhost:8088"
 echo ""

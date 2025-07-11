@@ -46,7 +46,7 @@ This repository contains:
 │   ├── index.html         # Main static page
 │   ├── styles.css         # Page styles
 │   ├── app.js             # Tableau embed logic
-│   ├── config.js          # Frontend configuration (URLs)
+│   ├── config.example.js  # Frontend configuration template
 │   └── assets/            # Static assets (images)
 │       └── banner.webp
 ├── auth-server/            # JWT auth server for Tableau Connected Apps
@@ -71,14 +71,24 @@ TABLEAU_CLIENT_SECRET_ID=your_connected_app_key_id
 TABLEAU_USERNAME=your_tableau_user_email
 ```
 
-Configure `frontend/config.js` by replacing the placeholder values:
+Create `frontend/config.js` from the template:
+
+```bash
+# Copy the example file
+cp frontend/config.example.js frontend/config.js
+
+# Edit with your values
+nano frontend/config.js  # or use your preferred editor
+```
+
+Configure your `frontend/config.js` with your Tableau site details:
 
 ```js
 // frontend/config.js
 
 // Replace YOUR_TABLEAU_SITE with your actual Tableau Cloud site name
 export const EMBED_API_URL = 
-  'https://YOUR_TABLEAU_SITE.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+  'https://mysite.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
 
 // Keep as localhost:3000 for local development  
 export const TOKEN_URL = 
@@ -86,15 +96,15 @@ export const TOKEN_URL =
 
 // Replace with your actual dashboard URL
 export const VIZ_SRC = 
-  'https://YOUR_TABLEAU_SITE.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW';
+  'https://mysite.online.tableau.com/t/mycompany/views/Sales/Dashboard1';
 ```
 
 **Configuration Guide:**
 1. **EMBED_API_URL**: Replace `YOUR_TABLEAU_SITE` with your Tableau Cloud site name
 2. **TOKEN_URL**: Keep as `localhost:3000` for local development (points to auth-server)
-3. **VIZ_SRC**: Replace `YOUR_TABLEAU_SITE`, `YOUR_SITE_NAME`, `YOUR_WORKBOOK`, and `YOUR_VIEW` with your actual values
+3. **VIZ_SRC**: Replace with your actual dashboard URL from Tableau Cloud
 
-**Finding your VIZ_SRC:** Open your dashboard in Tableau Cloud and copy the URL from your browser.
+**Note:** The `config.js` file is git-ignored to prevent accidentally committing your site URLs.
 
 ## Local Development
 
@@ -103,7 +113,7 @@ export const VIZ_SRC =
 
 ### Summary for Experienced Users
 1. Clone repo and configure `.env` file in `auth-server/`
-2. Update `config.js` with your Tableau site URLs
+2. Create `frontend/config.js` from `config.example.js` and configure URLs
 3. Install Docker and run:
    ```bash
    cd docker
@@ -120,7 +130,7 @@ Common issues and solutions:
 ### Dashboard Won't Load
 - ✅ Check Connected App credentials in `.env`
 - ✅ Verify domain allowlist includes `http://localhost:8088`
-- ✅ Replace all placeholder values in `frontend/config.js` (run `./verify-setup.sh` to check)
+- ✅ Ensure `frontend/config.js` exists and is configured (run `./verify-setup.sh` to check)
 - ✅ Confirm dashboard URL is correct and accessible
 
 ### Server Errors
