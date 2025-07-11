@@ -221,7 +221,7 @@ body {
 
 .viz-container {
   width: 100%;
-  min-height: 600px;
+  min-height: 800px;
   position: relative;
 }
 
@@ -406,7 +406,7 @@ body {
   }
 
   .viz-container {
-    min-height: 500px;
+    min-height: 600px;
   }
 }
 
@@ -432,7 +432,7 @@ body {
   }
 
   .viz-container {
-    min-height: 400px;
+    min-height: 500px;
   }
 }
 
@@ -440,6 +440,12 @@ body {
 tableau-viz {
   width: 100% !important;
   height: 100% !important;
+  display: block !important;
+}
+
+/* Ensure embedded viz fills container properly */
+.viz-container tableau-viz {
+  min-height: inherit;
 }
 
 /* Smooth transitions for better UX */
