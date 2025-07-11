@@ -1,42 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Tableau Embedding Demo</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
-    <link rel="stylesheet" href="styles.css">
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>"
+    />
+    <link rel="stylesheet" href="styles.css" />
     <script type="module" src="app.js" defer></script>
-</head>
-<body>
+  </head>
+  <body>
     <header>
-        <picture class="banner">
-            <source srcset="assets/banner.webp" type="image/webp">
-            <img src="assets/banner.webp" alt="Banner" class="banner">
-        </picture>
-        <div class="header-title">
-            <h1>Tableau Embedding Demo</h1>
-        </div>
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </nav>
+      <picture class="banner">
+        <source srcset="assets/banner.webp" type="image/webp" />
+        <img src="assets/banner.webp" alt="Banner" class="banner" />
+      </picture>
+      <div class="header-title">
+        <h1>Tableau Embedding Demo</h1>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
     </header>
     <main>
-        <section id="intro">
-            <h2>Embedded Tableau Dashboard Examples</h2>
-            <p>On this page you'll find real examples of Tableau dashboards embedded using version 3 of Tableau's Embedding API. The dashboards are embedded from a Tableau Cloud site, using Connected Apps for authentication. Here is the first example which is just a basic dashboard embed.</p>
-        </section>
-        <section id="visualization">
-            <h2>Interactive Visualization</h2>
-            <div id="tableauViz" class="viz-container"></div>
-        </section>
+      <section id="intro">
+        <h2>Embedded Tableau Dashboard Example</h2>
+        <p>
+          This page embeds a Tableau dashboard using Connected Apps and version
+          3 of Tableau's Embedding API. The dashboard is embedded from a Tableau
+          Cloud site.
+        </p>
+      </section>
+      <section id="visualization">
+        <h2>Interactive Visualization</h2>
+        <div id="tableauViz" class="viz-container"></div>
+      </section>
     </main>
     <footer>
-        <p>&copy; 2024 Jonathan MacDonald. All rights reserved.</p>
+      <p>&copy; 2024 The Information Lab. All rights reserved.</p>
     </footer>
-</body>
+  </body>
 </html>
