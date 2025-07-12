@@ -11,6 +11,7 @@ A production-ready starter template for embedding Tableau dashboards using Table
 The installation guide provides complete instructions for Windows and Mac, assuming you're starting from scratch.
 
 ## Table of Contents
+
 - [Quick Start](#-quick-start)
 - [Overview](#overview)
 - [Prerequisites](#prerequisites)
@@ -86,32 +87,34 @@ Configure your `frontend/config.js` with your Tableau site details:
 ```js
 // frontend/config.js
 
-// Replace YOUR_TABLEAU_SITE with your actual Tableau Cloud site name
-export const EMBED_API_URL = 
-  'https://mysite.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js';
+// Replace YOUR_TABLEAU_POD with your actual Tableau Cloud pod name
+export const EMBED_API_URL =
+  "https://YOUR_TABLEAU_POD.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js";
 
-// Keep as localhost:3000 for local development  
-export const TOKEN_URL = 
-  'http://localhost:3000/get-tableau-token';
+// Keep as localhost:3000 for local development
+export const TOKEN_URL = "http://localhost:3000/get-tableau-token";
 
 // Replace with your actual dashboard URL
-export const VIZ_SRC = 
-  'https://mysite.online.tableau.com/t/mycompany/views/Sales/Dashboard1';
+export const VIZ_SRC =
+  "https://YOUR_TABLEAU_POD.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW";
 ```
 
 **Configuration Guide:**
-1. **EMBED_API_URL**: Replace `YOUR_TABLEAU_SITE` with your Tableau Cloud site name
+
+1. **EMBED_API_URL**: Replace `YOUR_TABLEAU_POD` with your Tableau Cloud pod name
 2. **TOKEN_URL**: Keep as `localhost:3000` for local development (points to auth-server)
-3. **VIZ_SRC**: Replace with your actual dashboard URL from Tableau Cloud
+3. **VIZ_SRC**: Replace with your actual dashboard URL from Tableau Server/Cloud
 
 **Note:** The `config.js` file is git-ignored to prevent accidentally committing your site URLs.
 
 ## Local Development
 
 ### Quick Method (Recommended)
+
 👉 **[Follow the Installation Guide](INSTALLATION.md)** for detailed step-by-step instructions.
 
 ### Summary for Experienced Users
+
 1. Clone repo and configure `.env` file in `auth-server/`
 2. Create `frontend/config.js` from `config.example.js` and configure URLs
 3. Install Docker and run:
@@ -128,12 +131,14 @@ export const VIZ_SRC =
 Common issues and solutions:
 
 ### Dashboard Won't Load
+
 - ✅ Check Connected App credentials in `.env`
 - ✅ Verify domain allowlist includes `http://localhost:8088`
 - ✅ Ensure `frontend/config.js` exists and is configured (run `./verify-setup.sh` to check)
 - ✅ Confirm dashboard URL is correct and accessible
 
 ### Server Errors
+
 - ✅ Ensure Docker is running: `docker ps`
 - ✅ Check logs: `docker-compose logs auth-server`
 - ✅ Verify environment variables are set
@@ -147,19 +152,22 @@ Common issues and solutions:
 This repository includes an **optional** GitHub Actions workflow for production deployment to AWS S3. This is useful if you want to host your Tableau embedding demo on AWS for external access.
 
 **When you might want this:**
-- Sharing demos with clients or stakeholders  
+
+- Sharing demos with clients or stakeholders
 - Testing from different networks
 - Production deployment to AWS infrastructure
 
 **For local development only, you can ignore this section.**
 
 To enable AWS deployment, set these repository secrets in GitHub:
+
 - `AWS_ACCESS_KEY_ID`
-- `AWS_SECRET_ACCESS_KEY` 
+- `AWS_SECRET_ACCESS_KEY`
 - `AWS_REGION`
 - `AWS_BUCKET`
 
 On pushes to `main`, the workflow will sync:
+
 - `frontend/` → S3 bucket root (static website)
 - `auth-server/` → S3 bucket `/auth-server` directory
 

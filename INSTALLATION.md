@@ -166,16 +166,16 @@ After creating the Connected App, you'll see:
    **c. Replace the placeholder values:**
 
    ```javascript
-   // Replace YOUR_TABLEAU_SITE with your actual Tableau Cloud site name
+   // Replace YOUR_TABLEAU_POD with your actual Tableau Cloud pod name
    export const EMBED_API_URL =
-     "https://mysite.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js";
+     "https://YOUR_TABLEAU_POD.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js";
 
    // Keep as localhost:3000 for local development (points to auth-server)
    export const TOKEN_URL = "http://localhost:3000/get-tableau-token";
 
    // Replace with your actual dashboard URL
    export const VIZ_SRC =
-     "https://mysite.online.tableau.com/t/mycompany/views/Sales/Dashboard1";
+     "https://YOUR_TABLEAU_POD.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW";
    ```
 
    **Step-by-step configuration:**
@@ -187,8 +187,8 @@ After creating the Connected App, you'll see:
 
    **b. Configure EMBED_API_URL:**
 
-   - Replace `YOUR_TABLEAU_SITE` with your site name
-   - Example: `https://10ax.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js`
+   - Replace `YOUR_TABLEAU_POD` with your pod name
+   - Example: `https://YOUR_TABLEAU_POD.online.tableau.com/javascripts/api/tableau.embedding.3.latest.min.js`
 
    **c. Configure VIZ_SRC:**
 
@@ -249,11 +249,13 @@ After creating the Connected App, you'll see:
 2. **Start the application:**
 
    **On Mac/Linux:**
+
    ```bash
    docker-compose up
    ```
 
    **On Windows (if you encounter volume mounting issues):**
+
    ```cmd
    docker-compose -f docker-compose.windows.yml up
    ```
@@ -266,6 +268,7 @@ After creating the Connected App, you'll see:
    - Messages like `Server running on port 3000`
 
    **Windows Users:** If you see `package.json not found` errors, ensure:
+
    - Docker Desktop has access to your drive (Settings → Resources → File Sharing)
    - Run Command Prompt or PowerShell as Administrator
    - Use the Windows-specific compose file: `docker-compose -f docker-compose.windows.yml up`
@@ -329,6 +332,7 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 **Solutions:**
 
 1. **⚠️ CRITICAL: Avoid cloud storage paths!**
+
    - **DO NOT** clone the repository into Google Drive, OneDrive, Dropbox, or iCloud folders
    - **SOLUTION:** Clone to a local path like `C:\Users\YourName\Documents\tableau-embedding-starter`
    - Cloud storage sync interferes with Docker volume mounting
@@ -353,36 +357,42 @@ nginx_1        | /docker-entrypoint.sh: Configuration complete; ready for start 
 **Solutions:**
 
 1. **Check if you created `frontend/config.js`** - Most common cause!
+
    ```bash
    # Navigate to project root first
    cd path/to/tableau-embedding-starter
-   
+
    # Check if config.js exists
    dir frontend\config.js        # Windows
    ls frontend/config.js         # Mac
-   
+
    # If missing, create it from template
    copy frontend\config.example.js frontend\config.js    # Windows
    cp frontend/config.example.js frontend/config.js      # Mac
    ```
 
 2. **For Windows users, use Windows-specific compose file:**
+
    ```cmd
    docker-compose down
    docker-compose -f docker-compose.windows.yml up
    ```
 
 3. **Check nginx container logs for detailed diagnostics:**
+
    ```bash
    docker-compose logs nginx
    ```
+
    Look for "index.html found!" or "ERROR: index.html not found"
 
 4. **Verify Docker drive access (Windows):**
+
    - Open Docker Desktop → Settings → Resources → File Sharing
    - Ensure your drive (C:) is shared and restart Docker
 
 5. **Ensure you're in the correct directory:**
+
    ```bash
    # You should see these folders: auth-server, docker, frontend
    dir     # Windows
