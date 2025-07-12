@@ -244,21 +244,9 @@ After creating the Connected App, you'll see:
    cd docker
    ```
 
-2. **Create environment file for Docker:**
+   **Note:** Docker will automatically use the `.env` file from the `auth-server` directory - no need to copy or create additional environment files.
 
-   **On Windows:**
-
-   ```cmd
-   copy ..\.env.example .env
-   ```
-
-   **On Mac:**
-
-   ```bash
-   cp ../auth-server/.env .env
-   ```
-
-3. **Start the application:**
+2. **Start the application:**
 
    **On Mac/Linux:**
    ```bash

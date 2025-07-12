@@ -1,6 +1,5 @@
 # Environment files (contain sensitive credentials)
 auth-server/.env
-docker/.env
 
 # Configuration files (contain site-specific URLs)
 frontend/config.js

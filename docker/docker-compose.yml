@@ -15,12 +15,8 @@ services:
       - ../auth-server:/usr/src/app:delegated
     ports:
       - "3000:3000"
-    environment:
-      TABLEAU_CLIENT_ID: ${TABLEAU_CLIENT_ID}
-      TABLEAU_CLIENT_SECRET_VALUE: ${TABLEAU_CLIENT_SECRET_VALUE}
-      TABLEAU_CLIENT_SECRET_ID: ${TABLEAU_CLIENT_SECRET_ID}
-      TABLEAU_USERNAME: ${TABLEAU_USERNAME}
-      PORT: 3000
+    env_file:
+      - ../auth-server/.env
     command: >
       sh -c "
         echo 'Contents of /usr/src/app:' &&
