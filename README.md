@@ -1,18 +1,13 @@
 # Tableau Embedding Starter
 
-A production-ready starter template for embedding Tableau dashboards using Tableau's Embedding API v3 and Connected Apps authentication. Perfect for quick demos, POCs, and as a reference implementation for your team.
+A starter template for embedding Tableau dashboards using the Embedding API v3 and Connected Apps authentication. Good for demos, proof of concepts, and getting your team up to speed.
 
-## 🚀 Quick Start
+## Quick Start
 
-**Want to get this running locally in 10 minutes?**
+Want to get this running locally? Check out the [Installation Guide](INSTALLATION.md) - it walks through the setup for Windows and Mac.
 
-👉 **[Follow the Step-by-Step Installation Guide](INSTALLATION.md)** 👈
+## Contents
 
-The installation guide provides complete instructions for Windows and Mac, assuming you're starting from scratch.
-
-## Table of Contents
-
-- [Quick Start](#-quick-start)
 - [Overview](#overview)
 - [Prerequisites](#prerequisites)
 - [Project Structure](#project-structure)
@@ -23,18 +18,18 @@ The installation guide provides complete instructions for Windows and Mac, assum
 
 ## Overview
 
-This repository contains:
+This repo has a few main parts:
 
-- **frontend/**: A static site (`index.html`, `styles.css`, `app.js`, `config.js`, `assets/`) that embeds a Tableau dashboard from Tableau Cloud.
-- **auth-server/**: An Express-based Node.js server that generates JWT tokens required by Tableau Connected Apps.
-- **docker/**: A Docker Compose configuration to run the static site and auth-server locally.
-- **.github/workflows/**: Optional GitHub Actions workflow for AWS S3 deployment (only needed for production hosting).
+- **frontend/**: Static site files that embed a Tableau dashboard
+- **auth-server/**: Node.js server that handles JWT tokens for Connected Apps
+- **docker/**: Docker setup to run everything locally
+- **.github/workflows/**: GitHub Actions for AWS deployment (if you need it)
 
 ## Prerequisites
 
-- Docker & Docker Compose (handles Node.js automatically)
+- Docker & Docker Compose
 - Tableau Cloud site with admin access
-- AWS credentials with S3 access (optional, for production deployment)
+- AWS credentials (only if you want to deploy to production)
 
 ## Project Structure
 
@@ -99,32 +94,32 @@ export const VIZ_SRC =
   "https://YOUR_TABLEAU_POD.online.tableau.com/t/YOUR_SITE_NAME/views/YOUR_WORKBOOK/YOUR_VIEW";
 ```
 
-**Configuration Guide:**
+Here's what you need to change:
 
-1. **EMBED_API_URL**: Replace `YOUR_TABLEAU_POD` with your Tableau Cloud pod name
-2. **TOKEN_URL**: Keep as `localhost:3000` for local development (points to auth-server)
-3. **VIZ_SRC**: Replace with your actual dashboard URL from Tableau Server/Cloud
+1. **EMBED_API_URL**: Replace `YOUR_TABLEAU_POD` with your pod name
+2. **TOKEN_URL**: Leave as `localhost:3000` for local dev
+3. **VIZ_SRC**: Use your actual dashboard URL
 
-**Note:** The `config.js` file is git-ignored to prevent accidentally committing your site URLs.
+The `config.js` file is git-ignored so you won't accidentally commit your URLs.
 
 ## Local Development
 
-### Quick Method (Recommended)
+### If you're new to this
 
-👉 **[Follow the Installation Guide](INSTALLATION.md)** for detailed step-by-step instructions.
+Check out the [Installation Guide](INSTALLATION.md) for detailed instructions.
 
-### Summary for Experienced Users
+### If you know what you're doing
 
-1. Clone repo and configure `.env` file in `auth-server/`
-2. Create `frontend/config.js` from `config.example.js` and configure URLs
+1. Clone repo and set up `.env` file in `auth-server/`
+2. Create `frontend/config.js` from the example file
 3. Install Docker and run:
    ```bash
    cd docker
    docker-compose up
    ```
-4. Browse to `http://localhost:8088`
+4. Open `http://localhost:8088`
 
-**💡 Tip:** Run `./verify-setup.sh` (Mac) or `verify-setup.bat` (Windows) to check your setup before starting.
+Tip: Run the verify script first to catch any setup issues.
 
 ## Troubleshooting
 
@@ -132,46 +127,35 @@ Common issues and solutions:
 
 ### Dashboard Won't Load
 
-- ✅ Check Connected App credentials in `.env`
-- ✅ Verify domain allowlist includes `http://localhost:8088`
-- ✅ Ensure `frontend/config.js` exists and is configured (run `./verify-setup.sh` to check)
-- ✅ Confirm dashboard URL is correct and accessible
+- Check Connected App credentials in `.env`
+- Make sure domain allowlist includes `http://localhost:8088`
+- Verify `frontend/config.js` exists and has the right URLs
+- Double-check your dashboard URL is accessible
 
 ### Server Errors
 
-- ✅ Ensure Docker is running: `docker ps`
-- ✅ Check logs: `docker-compose logs auth-server`
-- ✅ Verify environment variables are set
+- Make sure Docker is running: `docker ps`
+- Check logs: `docker-compose logs auth-server`
+- Verify your environment variables
 
-**For detailed troubleshooting:** See the [Installation Guide](INSTALLATION.md#troubleshooting)
+For more troubleshooting help, see the [Installation Guide](INSTALLATION.md#troubleshooting).
 
 ## Deployment (Optional)
 
 ### GitHub Actions → AWS S3
 
-This repository includes an **optional** GitHub Actions workflow for production deployment to AWS S3. This is useful if you want to host your Tableau embedding demo on AWS for external access.
+There's an optional GitHub Actions workflow for deploying to AWS S3. You might want this if you're sharing demos with clients or need to test from different networks.
 
-**When you might want this:**
+If you're just doing local development, you can skip this part.
 
-- Sharing demos with clients or stakeholders
-- Testing from different networks
-- Production deployment to AWS infrastructure
-
-**For local development only, you can ignore this section.**
-
-To enable AWS deployment, set these repository secrets in GitHub:
+To enable AWS deployment, add these secrets to your GitHub repo:
 
 - `AWS_ACCESS_KEY_ID`
 - `AWS_SECRET_ACCESS_KEY`
 - `AWS_REGION`
 - `AWS_BUCKET`
 
-On pushes to `main`, the workflow will sync:
-
-- `frontend/` → S3 bucket root (static website)
-- `auth-server/` → S3 bucket `/auth-server` directory
-
-**Note:** You'll need additional AWS setup (S3 static hosting, Lambda for auth-server, etc.) for a complete production deployment.
+When you push to `main`, it'll sync your files to S3. Note that you'll need to set up S3 static hosting and probably Lambda for the auth server.
 
 ---
 
