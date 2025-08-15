@@ -52,7 +52,7 @@ console.log('Server starting with Tableau Client ID:', tableauConfig.clientId);
 app.post('/get-tableau-token', validateRequest, (req, res) => {
     try {
         const username = process.env.TABLEAU_USERNAME ||
-            "jonathan.macdonald@theinformationlab.co.uk";
+            "your.email@company.com";
         const uuid = uuidv1();
         const timenow = new Date().getTime();
         const expiry = timenow + (5 * 60 * 1000);
