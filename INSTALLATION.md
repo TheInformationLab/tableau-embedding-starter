@@ -68,7 +68,8 @@ This checks for required files and Docker installation.
    - Connected App Name: `Embedding Demo` (or whatever you prefer)
    - Application Type: `Direct Trust`
    - Domain Allowlist: `http://localhost:8088`
-5. **Enable the Connected App** - find it in the list and make sure the "Enabled" toggle is on
+5. Click **Generate New Secret** to create the secret values
+6. **Enable the Connected App** - find it in the list and make sure the "Enabled" toggle is on
 
 ### Save Your Credentials
 
@@ -148,13 +149,13 @@ Write these down - you'll need them in the next step.
 1. Download Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/)
 2. Run the installer
 3. Start Docker Desktop from the Start menu
-4. Check it works: `docker --version`
+4. Check it works: open Command Prompt and run `docker --version`
 
 **Mac:**
 1. Download Docker Desktop from [docker.com](https://www.docker.com/products/docker-desktop/)
 2. Drag Docker to Applications folder
 3. Launch Docker from Applications
-4. Check it works: `docker --version`
+4. Check it works: open Terminal and run `docker --version`
 
 You might need to restart your computer after installation.
 
@@ -174,6 +175,8 @@ You might need to restart your computer after installation.
    **Mac/Linux:** `docker-compose up`
    **Windows (if you have issues):** `docker-compose -f docker-compose.windows.yml up`
 
+   **Windows users:** You may get a firewall popup asking to allow Docker - click "Allow access"
+
    You should see:
    - Docker downloading images (first time only)
    - `auth-server` installing packages
@@ -187,11 +190,23 @@ You might need to restart your computer after installation.
 
 ### Check Services Are Running
 
-Look for output like:
+Docker-compose will show basic startup status. You should see both services start:
+
+```
+[+] Running 2/2
+ ✔ Container docker-auth-server-1  Started
+ ✔ Container docker-nginx-1        Started
+```
+
+To see detailed logs and confirm everything is working:
+```bash
+docker-compose logs
+```
+
+This will show the actual server output including:
 ```
 auth-server_1  | Server starting with Tableau Client ID: abc123def...
 auth-server_1  | Server running on port 3000
-nginx_1        | Configuration complete; ready for start up
 ```
 
 ---
