@@ -128,6 +128,7 @@ Common issues and solutions:
 ### Dashboard Won't Load
 
 - Check Connected App credentials in `.env`
+- **Ensure your Connected App is enabled** in Tableau Cloud settings
 - Make sure domain allowlist includes `http://localhost:8088`
 - Verify `frontend/config.js` exists and has the right URLs
 - Double-check your dashboard URL is accessible

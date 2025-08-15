@@ -68,6 +68,7 @@ This checks for required files and Docker installation.
    - Connected App Name: `Embedding Demo` (or whatever you prefer)
    - Application Type: `Direct Trust`
    - Domain Allowlist: `http://localhost:8088`
+5. **Enable the Connected App** - find it in the list and make sure the "Enabled" toggle is on
 
 ### Save Your Credentials
 
