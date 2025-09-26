@@ -225,6 +225,66 @@ body {
   position: relative;
 }
 
+/* Preview image wrapper and overlay */
+.preview-wrapper {
+  position: relative;
+  width: 100%;
+  min-height: 800px;
+  background: var(--light-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.95);
+}
+
+.preview-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15),
+    rgba(0,0,0,0.35)
+  );
+  color: var(--white);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.preview-wrapper:hover .preview-overlay,
+.preview-overlay.preview-overlay-visible {
+  opacity: 1;
+}
+
+.preview-overlay .cta {
+  text-align: center;
+  padding: var(--spacing-md) var(--spacing-lg);
+  background: rgba(0,0,0,0.35);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: blur(6px);
+}
+
+.cta-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.cta-sub {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
 /* Loading and Error States */
 .loading-spinner {
   display: flex;

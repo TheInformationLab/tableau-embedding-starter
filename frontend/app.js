@@ -1,4 +1,4 @@
-import { EMBED_API_URL, TOKEN_URL, VIZ_SRC } from './config.js';
+import { EMBED_API_URL, TOKEN_URL, VIZ_SRC, PREVIEW_IMAGE_SRC, CLICK_TO_ACTIVATE, LAZY_LOAD_PREVIEW } from './config.js';
 
 function showLoading() {
     const container = document.getElementById('tableauViz');
@@ -34,23 +34,74 @@ async function fetchTableauToken() {
     return data.token;
 }
 
+let interactiveLoaded = false;
 
-async function initializeTableau() {
+function buildPreviewImageUrl() {
+    if (PREVIEW_IMAGE_SRC && PREVIEW_IMAGE_SRC.trim().length > 0) return PREVIEW_IMAGE_SRC.trim();
+    try {
+        // Prefer using the local auth server proxy if TOKEN_URL is configured
+        const tokenServerOrigin = new URL(TOKEN_URL).origin;
+        const proxied = `${tokenServerOrigin}/preview-image?viz=${encodeURIComponent(VIZ_SRC)}`;
+        return proxied;
+    } catch (_) {
+        return `${VIZ_SRC}.png?:showVizHome=no&:display_count=n`;
+    }
+}
+
+function renderPreviewImage() {
     const container = document.getElementById('tableauViz');
-    
+    container.innerHTML = '';
+    const wrapper = document.createElement('div');
+    wrapper.className = 'preview-wrapper';
+
+    const img = document.createElement('img');
+    img.className = 'preview-image';
+    img.alt = 'Dashboard preview image';
+    img.decoding = 'async';
+    img.loading = 'lazy';
+    img.src = buildPreviewImageUrl();
+
+    const overlay = document.createElement('div');
+    overlay.className = 'preview-overlay';
+    overlay.innerHTML = `
+        <div class="cta">
+            <div class="cta-title">Click to explore</div>
+            <div class="cta-sub">Load interactive dashboard</div>
+        </div>
+    `;
+
+    const clickHandler = () => {
+        if (interactiveLoaded) return;
+        loadInteractiveViz();
+    };
+    wrapper.addEventListener('click', clickHandler, { once: true });
+
+    wrapper.appendChild(img);
+    wrapper.appendChild(overlay);
+    container.appendChild(wrapper);
+
+    img.addEventListener('error', () => {
+        overlay.classList.add('preview-overlay-visible');
+    });
+}
+
+async function loadInteractiveViz() {
+    if (interactiveLoaded) return;
+    interactiveLoaded = true;
+    const container = document.getElementById('tableauViz');
+
     try {
         showLoading();
-        
-        // Add timeout to fetch operations
-        const timeoutPromise = new Promise((_, reject) => 
+
+        const timeoutPromise = new Promise((_, reject) =>
             setTimeout(() => reject(new Error('Request timeout')), 30000)
         );
-        
+
         const token = await Promise.race([
             fetchTableauToken(),
             timeoutPromise
         ]);
-        
+
         const { TableauViz, TableauEventType } = await import(EMBED_API_URL);
         const viz = new TableauViz();
         viz.src = VIZ_SRC;
@@ -61,26 +112,30 @@ async function initializeTableau() {
             hideLoading();
             console.log('Tableau visualization initialized successfully');
         });
-        
+
         viz.addEventListener(TableauEventType.FirstVizSizeKnown, function() {
             hideLoading();
         });
 
+        container.innerHTML = '';
         container.appendChild(viz);
-        
+
     } catch (error) {
         hideLoading();
+        interactiveLoaded = false;
         console.error('Error initializing Tableau visualization:', error);
-        
+
         const errorDetails = getErrorMessage(error);
         const errEl = document.createElement('div');
         errEl.className = 'error-banner';
         errEl.innerHTML = `
             <h3>Dashboard Loading Failed</h3>
             <p>${errorDetails}</p>
-            <button onclick="retryTableauLoad()">Retry</button>
+            <button onclick="retryTableauLoad()">Try Again</button>
         `;
-        container.appendChild(errEl);
+        const containerEl = document.getElementById('tableauViz');
+        containerEl.innerHTML = '';
+        containerEl.appendChild(errEl);
     }
 }
 
@@ -97,14 +152,36 @@ function getErrorMessage(error) {
 }
 
 function retryTableauLoad() {
-    const container = document.getElementById('tableauViz');
-    container.innerHTML = '';
-    initializeTableau();
+    loadInteractiveViz();
+}
+
+function init() {
+    if (CLICK_TO_ACTIVATE) {
+        const setup = () => {
+            if (LAZY_LOAD_PREVIEW && 'IntersectionObserver' in window) {
+                const target = document.getElementById('tableauViz');
+                const io = new IntersectionObserver((entries, observer) => {
+                    for (const entry of entries) {
+                        if (entry.isIntersecting) {
+                            renderPreviewImage();
+                            observer.disconnect();
+                        }
+                    }
+                }, { rootMargin: '200px' });
+                io.observe(target);
+            } else {
+                renderPreviewImage();
+            }
+        };
+        setup();
+    } else {
+        loadInteractiveViz();
+    }
 }
 
 // Initialize when DOM is ready
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeTableau);
+    document.addEventListener('DOMContentLoaded', init);
 } else {
-    initializeTableau();
+    init();
 }

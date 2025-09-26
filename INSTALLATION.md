@@ -102,8 +102,11 @@ Write these down - you'll need them in the next step.
    TABLEAU_CLIENT_SECRET_VALUE=your_actual_secret_value_here
    TABLEAU_CLIENT_SECRET_ID=your_actual_secret_id_here
    TABLEAU_USERNAME=your.email@company.com
+   TABLEAU_API_HOST=https://YOUR_TABLEAU_POD.online.tableau.com
    PORT=3000
    ```
+
+   **TABLEAU_API_HOST** is required for the preview image proxy feature. Use your actual Tableau Cloud pod URL (e.g., `https://10ax.online.tableau.com`) or Tableau Server base URL.
 
 ### Configure Frontend URLs
 
@@ -140,6 +143,24 @@ Write these down - you'll need them in the next step.
    - Change `#/site/` to `/t/` in the URL
 
    **TOKEN_URL:** Keep as `http://localhost:3000/get-tableau-token` for local development
+
+#### Optional: Enable Preview Image Feature
+
+You can configure the app to show a static preview image first, then load the interactive dashboard only when users click on it. This helps reduce costs by avoiding unnecessary impressions.
+
+Add these optional settings to your `frontend/config.js`:
+
+```javascript
+// Optional preview image settings
+export const PREVIEW_IMAGE_SRC = ""; // Leave empty to use server proxy
+export const CLICK_TO_ACTIVATE = true; // Only load interactive viz on click
+export const LAZY_LOAD_PREVIEW = true; // Only fetch preview when visible
+```
+
+How it works:
+- With `PREVIEW_IMAGE_SRC` empty, the app automatically uses the built-in `/preview-image` proxy
+- The proxy authenticates with your existing Connected Apps credentials and fetches a high-resolution PNG
+- Users see the preview first, and the interactive dashboard loads only when they click
 
 ---
 

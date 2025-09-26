@@ -65,6 +65,9 @@ TABLEAU_CLIENT_ID=your_connected_app_client_id
 TABLEAU_CLIENT_SECRET_VALUE=your_connected_app_secret_value
 TABLEAU_CLIENT_SECRET_ID=your_connected_app_key_id
 TABLEAU_USERNAME=your_tableau_user_email
+TABLEAU_API_HOST=https://YOUR_TABLEAU_POD.online.tableau.com
+# Optional if you use a custom domain for viz URLs
+TABLEAU_VIZ_HOST=https://your.custom.viz.host
 ```
 
 Create `frontend/config.js` from the template:
@@ -101,6 +104,35 @@ Here's what you need to change:
 3. **VIZ_SRC**: Use your actual dashboard URL
 
 The `config.js` file is git-ignored so you won't accidentally commit your URLs.
+
+### Preview Image Feature (Optional)
+
+The app supports an optional preview image feature that can help reduce costs by showing a static image first, then loading the interactive dashboard only when users click to activate it.
+
+```js
+// Optional settings in frontend/config.js
+export const PREVIEW_IMAGE_SRC = ""; // Static image URL, or empty to use server proxy
+export const CLICK_TO_ACTIVATE = true; // Only load interactive viz on user click
+export const LAZY_LOAD_PREVIEW = true; // Only fetch preview when visible in viewport
+```
+
+#### How it works:
+1. **Page load**: Shows a PNG preview image instead of the interactive dashboard
+2. **User interaction**: Interactive dashboard loads only after user clicks the preview
+3. **Cost control**: Avoids Tableau impressions until user shows intent
+
+#### Preview image options:
+
+**Option 1: Static hosted image**
+Set `PREVIEW_IMAGE_SRC` to a URL of a pre-generated PNG/JPEG hosted on your CDN or file server.
+
+**Option 2: Server-side proxy (automatic)**
+Leave `PREVIEW_IMAGE_SRC` empty to use the built-in `/preview-image` proxy. The auth server will:
+- Authenticate with Tableau using the same Connected Apps credentials
+- Fetch a high-resolution PNG of your dashboard via REST API
+- Stream the image to the frontend with caching headers
+
+The proxy automatically handles private dashboards and uses the same authentication flow as your embedding setup. No additional configuration needed beyond the existing `TABLEAU_API_HOST` setting.
 
 ## Local Development
 
